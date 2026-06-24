@@ -1,0 +1,2730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under Armour, Inc. — Strategic Case Analysis</title>
+<style>
+/* ============================================================
+   UNDER ARMOUR — STRATEGIC CASE ANALYSIS
+   Theme: PICKLE #597D35  ·  Athletic performance-lab aesthetic
+   Single self-contained file · zero dependencies · vanilla JS/CSS
+   ============================================================ */
+
+:root{
+  --pickle:#597D35;
+  --pickle-deep:#3C5622;
+  --pickle-darker:#273A16;
+  --pickle-night:#1B2A0F;
+  --pickle-light:#7FA24E;
+  --pickle-pale:#B9D196;
+  --olive-tint:#EAF0DE;
+  --olive-line:#D3DEBE;
+  --paper:#F6F8EF;
+  --card:#FFFFFF;
+  --ink:#1E2A12;
+  --ink-soft:#52603F;
+  --ink-faint:#8A957A;
+  --gold:#D6A03B;
+  --gold-deep:#A9781D;
+  --gold-pale:#F4E4BE;
+  --s:#5E8A2E;      /* strength  */
+  --w:#B0473A;      /* weakness  */
+  --o:#356C8A;      /* opportunity */
+  --t:#C2812F;      /* threat    */
+  --shadow:0 18px 50px -22px rgba(27,42,15,.55);
+  --shadow-sm:0 8px 22px -12px rgba(27,42,15,.45);
+  --display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Helvetica Neue",Arial,"Segoe UI",Roboto,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+html,body{margin:0;height:100%;}
+body{
+  background:
+    radial-gradient(1200px 700px at 12% -10%, #2F4419 0%, transparent 60%),
+    radial-gradient(1100px 800px at 110% 120%, #314A1B 0%, transparent 55%),
+    #14210B;
+  font-family:var(--body);
+  color:var(--ink);
+  overflow:hidden;
+  user-select:none;
+}
+
+/* ---------- Stage : fixed 1280x720, scaled to fit ---------- */
+#stage{
+  position:absolute; top:50%; left:50%;
+  width:1280px; height:720px;
+  transform:translate(-50%,-50%);
+  transform-origin:center center;
+}
+.slide{
+  position:absolute; inset:0;
+  width:1280px; height:720px;
+  display:none;
+  background:var(--paper);
+  overflow:hidden;
+}
+.slide.active{display:block;}
+
+/* paper texture: faint engineering grid */
+.slide.paper::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:
+    linear-gradient(var(--olive-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--olive-line) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 86%,transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 22%,#000 86%,transparent);
+}
+
+/* ---------- Shared slide furniture ---------- */
+.pad{position:absolute; inset:0; padding:54px 70px 70px;}
+.eyebrow{
+  font-family:var(--mono); font-size:13px; letter-spacing:.34em;
+  text-transform:uppercase; color:var(--gold-deep); font-weight:600;
+  display:flex; align-items:center; gap:12px;
+}
+.eyebrow::before{content:""; width:30px; height:2px; background:var(--gold);}
+.slide h2{
+  font-family:var(--display); font-weight:800; color:var(--pickle-darker);
+  font-size:43px; line-height:1.04; letter-spacing:-.018em;
+  margin:12px 0 8px;
+}
+.slide h2 .hl{color:var(--pickle);}
+.subhead{font-size:17px; color:var(--ink-soft); max-width:920px; line-height:1.5;}
+.rule{height:3px; width:100%; background:
+  linear-gradient(90deg,var(--pickle) 0 64px,var(--olive-line) 64px 100%);
+  margin:14px 0 22px; border-radius:2px;}
+
+/* tick rule signature */
+.tick{position:absolute; left:70px; right:70px; bottom:34px; height:14px; pointer-events:none;}
+.tick i{position:absolute; bottom:0; width:1px; height:6px; background:var(--olive-line);}
+.tick i.big{height:12px; background:var(--pickle-pale);}
+.fig{
+  position:absolute; right:70px; bottom:30px; font-family:var(--mono);
+  font-size:12px; letter-spacing:.16em; color:var(--ink-faint); text-transform:uppercase;
+}
+.pageno{
+  position:absolute; left:70px; bottom:28px; font-family:var(--mono);
+  font-size:12px; letter-spacing:.18em; color:var(--ink-faint);
+}
+
+/* ---------- Lists (NO grid — position+padding bullets) ---------- */
+ul.clean{list-style:none; margin:0; padding:0;}
+ul.clean li{
+  position:relative; padding-left:26px; margin:0 0 12px; line-height:1.46;
+  font-size:16px; color:var(--ink);
+}
+ul.clean li::before{
+  content:""; position:absolute; left:2px; top:9px;
+  width:9px; height:9px; background:var(--pickle); border-radius:2px;
+  transform:rotate(45deg);
+}
+ul.clean.gold li::before{background:var(--gold);}
+ul.clean li b{color:var(--pickle-darker);}
+ul.tight li{margin-bottom:7px; font-size:15px;}
+
+/* chips & badges */
+.chip{
+  display:inline-flex; align-items:center; gap:7px; padding:6px 13px;
+  border-radius:999px; font-family:var(--mono); font-size:12px; letter-spacing:.12em;
+  text-transform:uppercase; font-weight:600; background:var(--olive-tint);
+  color:var(--pickle-deep); border:1px solid var(--olive-line);
+}
+.badge{font-family:var(--mono); font-weight:700; font-size:12px; padding:3px 9px; border-radius:6px; letter-spacing:.04em;}
+.badge.s{background:rgba(94,138,46,.16); color:#3f6018;}
+.badge.w{background:rgba(176,71,58,.14); color:#8d3025;}
+.badge.n{background:rgba(138,149,122,.18); color:#5d6749;}
+.badge.o{background:rgba(53,108,138,.14); color:#27536b;}
+.badge.t{background:rgba(194,129,47,.16); color:#8c5a16;}
+
+/* cards */
+.card{background:var(--card); border:1px solid var(--olive-line); border-radius:14px;
+  box-shadow:var(--shadow-sm); padding:20px 22px;}
+.cardrow{display:flex; gap:18px;}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;}
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+
+/* stat tiles */
+.stat{background:var(--card); border:1px solid var(--olive-line); border-radius:12px; padding:16px 18px; position:relative; overflow:hidden;}
+.stat::after{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--pickle);}
+.stat .k{font-family:var(--display); font-weight:800; font-size:34px; color:var(--pickle-darker); line-height:1;}
+.stat .l{font-size:13px; color:var(--ink-soft); margin-top:6px; line-height:1.32;}
+.stat.down::after{background:var(--w);} .stat.down .k{color:var(--w);}
+.stat.up::after{background:var(--s);} .stat.up .k{color:#3f6018;}
+.stat.gold::after{background:var(--gold);} .stat.gold .k{color:var(--gold-deep);}
+
+/* ---------- Title / divider slides ---------- */
+.dark{
+  background:
+    radial-gradient(900px 560px at 78% -8%, #4B6B2A 0%, transparent 58%),
+    radial-gradient(800px 600px at -6% 120%, #314A1B 0%, transparent 60%),
+    var(--pickle-night);
+  color:#EAF0DE;
+}
+.dark::before{
+  content:""; position:absolute; inset:0; opacity:.16; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(185,209,150,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(185,209,150,.5) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(700px 500px at 30% 40%,#000,transparent 75%);
+          mask-image:radial-gradient(700px 500px at 30% 40%,#000,transparent 75%);
+}
+.dark h1{font-family:var(--display); font-weight:800; letter-spacing:-.022em; line-height:.98; margin:0;}
+.dark .eyebrow{color:var(--gold);}
+.dark .eyebrow::before{background:var(--gold);}
+
+/* tables */
+table.dt{width:100%; border-collapse:collapse; font-size:13.5px;}
+table.dt th{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-soft); text-align:left; padding:9px 10px; border-bottom:2px solid var(--pickle);}
+table.dt td{padding:8px 10px; border-bottom:1px solid var(--olive-line); color:var(--ink);}
+table.dt tr:last-child td{border-bottom:none;}
+table.dt td.num,table.dt th.num{text-align:right; font-variant-numeric:tabular-nums;}
+table.dt tr.grp td{background:var(--olive-tint); font-family:var(--mono); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--pickle-deep); font-weight:700; padding:6px 10px;}
+table.dt tr.total td{background:var(--pickle-deep); color:#EAF0DE; font-weight:700;}
+.scrollbox{overflow-y:auto; overflow-x:hidden;}
+.scrollbox::-webkit-scrollbar{width:9px;}
+.scrollbox::-webkit-scrollbar-thumb{background:var(--pickle-pale); border-radius:9px;}
+.scrollbox::-webkit-scrollbar-track{background:var(--olive-tint);}
+
+/* ---------- Interactive tool shell ---------- */
+.tool{
+  position:absolute; left:70px; right:70px; top:176px; bottom:60px;
+  background:var(--card); border:1px solid var(--olive-line); border-radius:16px;
+  box-shadow:var(--shadow); display:flex; overflow:hidden;
+}
+.tool .tpanel{padding:20px 22px; display:flex; flex-direction:column; min-height:0;}
+.tool .tleft{width:46%; border-right:1px solid var(--olive-line); background:linear-gradient(180deg,#FCFDF9,#F4F7EC);}
+.tool .tright{flex:1;}
+.tool-tag{position:absolute; right:74px; top:120px; font-family:var(--mono); font-size:12px;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--gold-deep);}
+.tool-tag::before{content:"▸ "; color:var(--gold);}
+.slide[data-tool] h2{font-size:37px; margin:10px 0 7px;}
+.slide[data-tool] .subhead{font-size:14.5px; max-width:840px; line-height:1.42;}
+.ttitle{font-family:var(--display); font-weight:800; font-size:18px; color:var(--pickle-darker);
+  letter-spacing:.01em; margin:0 0 4px; display:flex; align-items:center; gap:9px;}
+.ttitle small{font-family:var(--mono); font-weight:600; font-size:11px; letter-spacing:.12em;
+  color:var(--ink-faint); text-transform:uppercase;}
+.thint{font-size:13px; color:var(--ink-soft); margin:0 0 14px; line-height:1.4;}
+
+/* form controls */
+.btn{font-family:var(--body); font-weight:700; font-size:13px; cursor:pointer; border-radius:9px;
+  padding:9px 15px; border:1px solid var(--pickle); background:var(--pickle); color:#fff;
+  transition:transform .08s ease,background .15s ease; letter-spacing:.01em;}
+.btn:hover{background:var(--pickle-deep);} .btn:active{transform:translateY(1px);}
+.btn.ghost{background:transparent; color:var(--pickle-deep); border-color:var(--olive-line);}
+.btn.ghost:hover{background:var(--olive-tint);}
+.btn.gold{background:var(--gold); border-color:var(--gold); color:#3a2c08;}
+.btn.gold:hover{background:var(--gold-deep); color:#fff;}
+.seg{display:inline-flex; background:var(--olive-tint); border:1px solid var(--olive-line); border-radius:10px; padding:4px; gap:4px;}
+.seg button{font-family:var(--body); font-weight:700; font-size:12.5px; cursor:pointer; border:none;
+  background:transparent; color:var(--ink-soft); padding:7px 14px; border-radius:7px; letter-spacing:.02em;}
+.seg button.on{background:var(--pickle); color:#fff; box-shadow:var(--shadow-sm);}
+
+input[type=number],input[type=text]{font-family:var(--mono); font-size:13px; width:100%;
+  padding:8px 10px; border:1px solid var(--olive-line); border-radius:8px; background:#fff; color:var(--ink);}
+input[type=number]:focus,input[type=text]:focus{outline:2px solid var(--pickle-light); border-color:var(--pickle);}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:6px;
+  background:linear-gradient(90deg,var(--pickle),var(--pickle-pale)); outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; border-radius:50%;
+  background:#fff; border:3px solid var(--pickle); cursor:pointer; box-shadow:var(--shadow-sm);}
+input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:#fff;
+  border:3px solid var(--pickle); cursor:pointer;}
+select{font-family:var(--mono); font-size:12.5px; padding:6px 8px; border:1px solid var(--olive-line);
+  border-radius:7px; background:#fff; color:var(--ink); cursor:pointer;}
+
+.rating-pick{display:inline-flex; gap:4px;}
+.rating-pick button{width:26px; height:26px; border-radius:6px; border:1px solid var(--olive-line);
+  background:#fff; color:var(--ink-soft); font-family:var(--mono); font-weight:700; font-size:12px; cursor:pointer;}
+.rating-pick button.sel{background:var(--pickle); color:#fff; border-color:var(--pickle);}
+
+.field{margin-bottom:11px;}
+.field label{display:block; font-size:12px; color:var(--ink-soft); margin-bottom:4px; font-weight:600;}
+
+/* gauge */
+.gauge-wrap{display:flex; flex-direction:column; align-items:center; gap:6px;}
+.gnum{font-family:var(--display); font-weight:800; font-size:50px; line-height:1; color:var(--pickle-darker);}
+.glabel{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint);}
+.gbar{width:100%; height:16px; border-radius:10px; background:var(--olive-tint); position:relative; overflow:hidden; border:1px solid var(--olive-line);}
+.gbar .fillv{position:absolute; top:0; left:0; bottom:0; background:linear-gradient(90deg,var(--pickle),var(--pickle-light)); border-radius:10px; transition:width .4s cubic-bezier(.2,.8,.2,1);}
+.gbar .mid{position:absolute; top:-4px; bottom:-4px; left:50%; width:2px; background:var(--gold-deep);}
+.gmarks{display:flex; justify-content:space-between; width:100%; font-family:var(--mono); font-size:10px; color:var(--ink-faint);}
+
+/* css bar chart */
+.barchart{display:flex; align-items:flex-end; gap:0; height:100%; width:100%;}
+.barcol{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:10px;}
+.barcol .bars{display:flex; align-items:flex-end; gap:12px; height:300px;}
+.bar{width:44px; border-radius:7px 7px 0 0; background:var(--pickle); position:relative; transition:height .5s cubic-bezier(.2,.8,.2,1);}
+.bar .v{position:absolute; top:-21px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:12px; color:var(--ink-soft); white-space:nowrap;}
+.barcol .xl{font-size:13.5px; color:var(--ink); font-weight:600; text-align:center; line-height:1.25;}
+
+/* legend */
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--ink-soft);}
+.legend span{display:inline-flex; align-items:center; gap:6px;}
+.legend i{width:13px; height:13px; border-radius:3px; display:inline-block;}
+
+/* SWOT quadrant */
+.swot-q{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:12px; height:100%;}
+.qbtn{border-radius:12px; padding:16px; cursor:pointer; border:2px solid transparent; transition:transform .1s ease, box-shadow .15s ease; text-align:left; background:#fff; position:relative; overflow:hidden;}
+.qbtn:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm);}
+.qbtn.act{box-shadow:var(--shadow); transform:translateY(-2px);}
+.qbtn h4{margin:0 0 4px; font-family:var(--display); font-weight:800; font-size:16px;}
+.qbtn p{margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.35;}
+.qbtn .qt{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700;}
+.qso{border-color:rgba(94,138,46,.5);} .qso .qt{color:var(--s);}
+.qwo{border-color:rgba(53,108,138,.5);} .qwo .qt{color:var(--o);}
+.qst{border-color:rgba(194,129,47,.55);} .qst .qt{color:var(--t);}
+.qwt{border-color:rgba(176,71,58,.5);} .qwt .qt{color:var(--w);}
+
+/* plotter svg */
+.plot-wrap{flex:1; display:flex; align-items:center; justify-content:center; min-height:0;}
+.plot-wrap svg{width:100%; height:100%; max-height:380px;}
+.verdict{border-radius:12px; padding:14px 16px; background:var(--olive-tint); border:1px solid var(--olive-line); margin-top:12px;}
+.verdict .vk{font-family:var(--display); font-weight:800; font-size:17px; color:var(--pickle-darker);}
+.verdict .vd{font-size:13px; color:var(--ink-soft); margin-top:4px; line-height:1.4;}
+
+/* quiz */
+.quiz-q{font-family:var(--display); font-weight:700; font-size:21px; color:var(--pickle-darker); line-height:1.25; margin:0 0 16px;}
+.quiz-opts{display:flex; flex-direction:column; gap:10px;}
+.qopt{text-align:left; cursor:pointer; border:1.5px solid var(--olive-line); background:#fff; border-radius:11px;
+  padding:13px 16px; font-size:15px; color:var(--ink); display:flex; gap:11px; align-items:center; transition:all .12s ease;}
+.qopt:hover{border-color:var(--pickle-light); background:var(--olive-tint);}
+.qopt .lt{width:26px; height:26px; border-radius:7px; background:var(--olive-tint); color:var(--pickle-deep);
+  font-family:var(--mono); font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; font-size:13px;}
+.qopt.correct{border-color:var(--s); background:rgba(94,138,46,.12);}
+.qopt.correct .lt{background:var(--s); color:#fff;}
+.qopt.wrong{border-color:var(--w); background:rgba(176,71,58,.1);}
+.qopt.wrong .lt{background:var(--w); color:#fff;}
+.qopt.lock{pointer-events:none; opacity:.92;}
+.quiz-fb{margin-top:14px; padding:13px 16px; border-radius:11px; font-size:14px; line-height:1.45; display:none;}
+.quiz-fb.show{display:block;}
+.quiz-fb.ok{background:rgba(94,138,46,.12); border:1px solid var(--s); color:#3f6018;}
+.quiz-fb.no{background:rgba(176,71,58,.1); border:1px solid var(--w); color:#8d3025;}
+
+/* component pills (mission tool) */
+.comp-pill{display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; cursor:pointer;
+  border:1.5px solid var(--olive-line); background:#fff; margin-bottom:8px; transition:all .12s ease;}
+.comp-pill:hover{border-color:var(--pickle-light);}
+.comp-pill.on{border-color:var(--pickle); background:var(--olive-tint);}
+.comp-pill .cn{width:24px; height:24px; border-radius:50%; background:var(--olive-tint); color:var(--ink-faint);
+  display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; font-size:12px; flex:none;}
+.comp-pill.on .cn{background:var(--pickle); color:#fff;}
+.comp-pill .ct{font-size:13.5px; font-weight:600; color:var(--ink);}
+.mstmt{font-size:16.5px; line-height:1.7; color:var(--ink-soft);}
+.mstmt .tok{background:transparent; padding:1px 3px; border-radius:4px; transition:all .2s ease; color:var(--ink-soft);}
+.mstmt .tok.lit{background:var(--gold-pale); color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--gold);}
+.mstmt sup{font-family:var(--mono); font-size:10px; color:var(--gold-deep); font-weight:700;}
+
+/* ---------- Navigation chrome ---------- */
+#bar{position:fixed; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.08); z-index:40;}
+#bar>i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--pickle-light)); transition:width .35s ease;}
+#nav{position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:50;
+  display:flex; align-items:center; gap:6px; background:rgba(23,36,12,.82); backdrop-filter:blur(8px);
+  border:1px solid rgba(185,209,150,.22); border-radius:999px; padding:7px 9px; box-shadow:var(--shadow);}
+#nav button{width:34px; height:34px; border-radius:50%; border:none; cursor:pointer; background:transparent;
+  color:#DDE8C8; font-size:15px; display:flex; align-items:center; justify-content:center; transition:background .15s ease;}
+#nav button:hover{background:rgba(185,209,150,.16);}
+#nav .count{font-family:var(--mono); font-size:12px; color:#C7D6AC; letter-spacing:.08em; padding:0 10px; min-width:74px; text-align:center;}
+#nav .count b{color:#fff;}
+#menuToggle{position:fixed; top:16px; right:18px; z-index:50; width:40px; height:40px; border-radius:11px;
+  border:1px solid rgba(185,209,150,.25); background:rgba(23,36,12,.8); color:#DDE8C8; cursor:pointer; font-size:16px;}
+#menuToggle:hover{background:rgba(40,60,22,.92);}
+#hint{position:fixed; bottom:20px; right:20px; z-index:45; font-family:var(--mono); font-size:11px;
+  letter-spacing:.1em; color:rgba(221,232,200,.55); text-transform:uppercase;}
+
+/* overview menu */
+#menu{position:fixed; inset:0; z-index:100; background:#152309;
+  display:none; padding:54px 60px; overflow-y:auto;}
+#menu.open{display:block;}
+#stage.menuopen .slide{visibility:hidden;}
+#menu h3{font-family:var(--display); color:#EAF0DE; font-weight:800; font-size:26px; letter-spacing:-.01em; margin:0 0 4px;}
+#menu .msub{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:26px;}
+#menu .mgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+#menu .mitem{background:rgba(255,255,255,.04); border:1px solid rgba(185,209,150,.18); border-radius:11px;
+  padding:13px 14px; cursor:pointer; transition:all .14s ease; min-height:74px;}
+#menu .mitem:hover{background:rgba(127,162,78,.2); border-color:var(--pickle-light); transform:translateY(-2px);}
+#menu .mitem .mi-n{font-family:var(--mono); font-size:11px; color:var(--gold); letter-spacing:.1em;}
+#menu .mitem .mi-t{color:#EAF0DE; font-size:13.5px; font-weight:600; margin-top:5px; line-height:1.25;}
+#menu .mitem.mtool{border-color:rgba(214,160,59,.4);}
+#menu .mitem.mtool .mi-n::after{content:" · TOOL"; color:var(--gold-deep);}
+#menuClose{position:fixed; top:18px; right:22px; z-index:101; width:42px; height:42px; border-radius:11px;
+  border:1px solid rgba(185,209,150,.3); background:rgba(40,60,22,.8); color:#EAF0DE; font-size:18px; cursor:pointer;}
+
+/* scaling helper for small screens */
+@media (max-width:560px){ #hint{display:none;} }
+
+/* misc helpers */
+.flex{display:flex;} .col{flex-direction:column;} .ac{align-items:center;} .jb{justify-content:space-between;}
+.gap8{gap:8px;} .gap12{gap:12px;} .gap16{gap:16px;} .gap20{gap:20px;}
+.mt6{margin-top:6px;} .mt10{margin-top:10px;} .mt14{margin-top:14px;} .mt18{margin-top:18px;}
+.mb0{margin-bottom:0;} .grow{flex:1;} .nowrap{white-space:nowrap;}
+.small{font-size:13px;} .tiny{font-size:11.5px;} .muted{color:var(--ink-soft);}
+.mono{font-family:var(--mono);} .b{font-weight:700;} .center{text-align:center;}
+.hl-pickle{color:var(--pickle);} .hl-gold{color:var(--gold-deep);}
+.divline{height:1px; background:var(--olive-line); margin:12px 0;}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============ SLIDE 1 · TITLE ============ -->
+<section class="slide dark" data-title="Cover">
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center;">
+    <div class="eyebrow">MGMT 497 · Strategic Management Case Analysis</div>
+    <h1 style="font-size:96px; margin-top:18px;">UNDER<br>ARMOUR<span style="color:var(--gold);">.</span></h1>
+    <div style="font-family:var(--display); font-weight:300; font-size:30px; letter-spacing:.02em; color:#C7D6AC; margin-top:6px;">
+      A Strategic Case Analysis &nbsp;·&nbsp; 2018</div>
+    <div class="grid3" style="margin-top:34px; max-width:760px;">
+      <div class="stat" style="background:rgba(255,255,255,.05); border-color:rgba(185,209,150,.22);">
+        <div class="k" style="color:#EAF0DE;">1996</div><div class="l" style="color:#AEBE96;">Founded · Baltimore, MD</div></div>
+      <div class="stat" style="background:rgba(255,255,255,.05); border-color:rgba(185,209,150,.22);">
+        <div class="k" style="color:#EAF0DE;">$4.98B</div><div class="l" style="color:#AEBE96;">FY2017 net revenue</div></div>
+      <div class="stat" style="background:rgba(255,255,255,.05); border-color:rgba(185,209,150,.22);">
+        <div class="k" style="color:var(--gold);">12</div><div class="l" style="color:#AEBE96;">Live tools inside — click & explore</div></div>
+    </div>
+    <div style="margin-top:38px; display:flex; gap:30px; align-items:flex-end;">
+      <div><div class="mono tiny" style="color:var(--gold); letter-spacing:.18em;">PREPARED BY</div>
+        <div style="font-size:19px; color:#EAF0DE; font-weight:700; margin-top:3px;">Naomie Bambara</div>
+        <div class="small" style="color:#AEBE96;">St. Cloud State University</div></div>
+    </div>
+  </div>
+  <div class="fig" style="color:var(--gold);">DOC · UA-2018 / STRAT-REVIEW</div>
+</section>
+
+<!-- ============ SLIDE 2 · HOW TO READ ============ -->
+<section class="slide paper" data-title="How to use this deck">
+  <div class="pad">
+    <div class="eyebrow">Orientation</div>
+    <h2>How this <span class="hl">analysis is built</span></h2>
+    <div class="subhead">Strategy is built like a pyramid — each layer feeds the next. Financial ratios surface strengths and weaknesses; those become the IFE. External scanning becomes the EFE. Together they drive the SWOT, the matching-stage matrices, the QSPM, and finally a single recommendation to the CEO.</div>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:380px;">
+      <div class="card" style="flex:1.25; display:flex; flex-direction:column; justify-content:center;">
+        <div class="mono tiny hl-gold" style="letter-spacing:.16em;">THE STRATEGY PYRAMID</div>
+        <div id="pyramid" style="margin-top:14px;"></div>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="mono tiny hl-gold" style="letter-spacing:.16em;">NAVIGATION</div>
+        <ul class="clean mt14">
+          <li><b>Arrow keys</b> ← → or the bottom bar to move between slides.</li>
+          <li><b>Menu</b> (top-right ▦) opens a full map of all 48 slides — jump anywhere.</li>
+          <li><b>Gold "▸ Interactive" tags</b> mark the 12 live tools. Every control is point-and-click — no code, no setup.</li>
+          <li>Edit weights, drag sliders, run the matrices: the numbers recompute live.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 00 · METHOD</div>
+</section>
+
+<!-- ============ SLIDE 3 · SNAPSHOT ============ -->
+<section class="slide paper" data-title="Company snapshot">
+  <div class="pad">
+    <div class="eyebrow">The Company at a Glance</div>
+    <h2>Under Armour, <span class="hl">in brief</span></h2>
+    <div class="rule"></div>
+    <div class="grid4" style="margin-bottom:18px;">
+      <div class="stat"><div class="k">~76K</div><div class="l">Employees worldwide</div></div>
+      <div class="stat gold"><div class="k">4</div><div class="l">Geographic segments</div></div>
+      <div class="stat up"><div class="k">+3.1%</div><div class="l">FY17 revenue growth</div></div>
+      <div class="stat down"><div class="k">–$48M</div><div class="l">FY17 net income</div></div>
+    </div>
+    <div class="cardrow">
+      <div class="card" style="flex:1;">
+        <div class="mono tiny hl-gold">WHAT THEY MAKE</div>
+        <ul class="clean tight mt10">
+          <li><b>Apparel</b> in HeatGear, ColdGear &amp; AllSeasonGear — compression, fitted, loose.</li>
+          <li><b>Footwear</b> for nearly every sport, plus hunting boots.</li>
+          <li><b>Accessories</b> &amp; <b>Connected Fitness</b> (MapMyFitness, MyFitnessPal, Endomondo).</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="mono tiny hl-gold">HOW THEY SELL</div>
+        <ul class="clean tight mt10">
+          <li><b>Wholesale</b> (~65%) — Dick's Sporting Goods, Foot Locker, department stores.</li>
+          <li><b>Direct-to-consumer</b> (~31% latest qtr) — factory &amp; brand-house stores, e-commerce.</li>
+          <li>Largest customer: <b>Dick's</b>, ~10% of revenue.</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="mono tiny hl-gold">THE CORE TENSION</div>
+        <ul class="clean tight mt10">
+          <li>North America (~76% of sales) is <b>stalling</b> and lost money in Q1 2018.</li>
+          <li>International is <b>surging</b> — Asia-Pacific +35%, EMEA &amp; LatAm double-digit.</li>
+          <li>Caught between giants <b>Nike</b> &amp; <b>Adidas</b> with far larger resources.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 01 · PROFILE</div>
+</section>
+
+<!-- ============ SLIDE 4 · HISTORY ============ -->
+<section class="slide paper" data-title="History">
+  <div class="pad">
+    <div class="eyebrow">Origins</div>
+    <h2>From a basement t-shirt to a <span class="hl">global brand</span></h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:400px;">
+      <div class="card scrollbox" style="flex:1.1;">
+        <div id="timeline"></div>
+      </div>
+      <div class="card" style="flex:.9; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(160deg,#FCFDF9,#EEF3E2);">
+        <div class="mono tiny hl-gold">THE FOUNDING INSIGHT</div>
+        <p style="font-size:17px; line-height:1.55; color:var(--ink); margin-top:12px;">
+          At 23, former Maryland football player <b>Kevin Plank</b> noticed his compression shorts stayed dry while cotton tees turned soggy. In his grandmother's basement he built a <b>sweat-wicking compression shirt</b> — the product that became Under Armour.</p>
+        <div class="divline"></div>
+        <p class="small muted mb0">First big break: <i>USA Today</i> pictured Raiders QB Jeff George in UA gear, opening the door to college and pro contracts. By 1997, orders hit <b>$100,000</b>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 02 · HISTORY</div>
+</section>
+
+<!-- ============ SLIDE 5 · BUSINESS MODEL ============ -->
+<section class="slide paper" data-title="Business model">
+  <div class="pad">
+    <div class="eyebrow">The Engine</div>
+    <h2>Product development, then <span class="hl">heavy marketing</span></h2>
+    <div class="subhead">Like Nike, UA's playbook is build-then-broadcast: engineer performance products, then drive demand with athlete endorsements and an underdog "us-versus-them" brand voice.</div>
+    <div class="rule"></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="chip" style="background:rgba(94,138,46,.14);">01 · Product</div>
+        <p class="small mt10" style="line-height:1.5;">Moisture-wicking fabric engineered for any climate. Three materials × three fits. Footwear and accessories grow faster than apparel — apparel fell from 80% of revenue (2010) to <b>66%</b> (2017).</p>
+      </div>
+      <div class="card">
+        <div class="chip" style="background:rgba(214,160,59,.18); color:var(--gold-deep);">02 · Brand</div>
+        <p class="small mt10" style="line-height:1.5;">Endorsements from Tom Brady, Cam Newton, Bryce Harper, Michael Phelps &amp; Steph Curry. Grassroots camps and clinics. Bold logo, edgy campaigns, healthy-lifestyle megatrend.</p>
+      </div>
+      <div class="card">
+        <div class="chip" style="background:rgba(53,108,138,.14); color:var(--o);">03 · Data</div>
+        <p class="small mt10" style="line-height:1.5;"><b>Connected Fitness</b> — MapMyFitness, MyFitnessPal, Endomondo, UA Record. ~2–4% of revenue, but it captures customer data, deepens engagement, and rewards users with discounted gear.</p>
+      </div>
+    </div>
+    <div class="card mt18" style="display:flex; align-items:center; gap:20px; background:linear-gradient(120deg,#EEF3E2,#FCFDF9);">
+      <div class="mono tiny hl-gold nowrap" style="writing-mode:vertical-rl; text-orientation:mixed; letter-spacing:.2em;">SEASONALITY</div>
+      <p class="small mb0" style="line-height:1.5;">Revenue is back-half loaded: <b>Q3 + Q4 deliver ~58% of yearly revenue</b> and 35% more than Q1+Q2, tracking football season, the holidays, and pricier cold-weather gear.</p>
+    </div>
+  </div>
+  <div class="fig">FIG 03 · MODEL</div>
+</section>
+
+<!-- ============ SLIDE 6 · TOOL 1 REVENUE EXPLORER ============ -->
+<section class="slide paper" data-title="TOOL · Revenue Explorer" data-tool="1">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 01</div>
+    <h2>Revenue <span class="hl">Explorer</span></h2>
+    <div class="subhead">Where does Under Armour's money come from? Toggle the views to see the by-product and by-region story behind the case exhibits.</div>
+  </div>
+  <div class="tool-tag">Interactive · click the toggles</div>
+  <div class="tool" id="tool_rev"></div>
+  <div class="fig">FIG 04 · REVENUE</div>
+</section>
+
+<!-- ============ SLIDE 7 · EXISTING MISSION ============ -->
+<section class="slide paper" data-title="Q3 · Existing mission">
+  <div class="pad">
+    <div class="eyebrow">Question 3 · Existing Mission</div>
+    <h2>What Under Armour <span class="hl">says today</span></h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:380px;">
+      <div class="card" style="flex:1.3; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(155deg,#2A3D16,#3C5622); color:#EAF0DE; border:none;">
+        <div class="mono tiny" style="color:var(--gold); letter-spacing:.18em;">CURRENT MISSION (PARAPHRASED)</div>
+        <p style="font-family:var(--display); font-weight:300; font-size:30px; line-height:1.4; margin:18px 0 0;">
+          &ldquo;To improve the performance of athletes by providing exemplary design and a relentless quest for <span style="color:var(--gold);">innovation</span>.&rdquo;</p>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="mono tiny hl-gold">THE TEST IT MUST PASS</div>
+        <p class="small mt10" style="line-height:1.5;">David, David &amp; David (2020) hold that a strong mission statement contains <b>nine components</b>. UA's current line is inspiring but thin — it names design and innovation, yet says little about customers, markets, philosophy, public image, or employees.</p>
+        <div class="divline"></div>
+        <p class="small muted mb0">The next tool rebuilds the statement component by component, then Q4 delivers the improved version.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 05 · MISSION</div>
+</section>
+
+<!-- ============ SLIDE 8 · TOOL 2 MISSION BUILDER ============ -->
+<section class="slide paper" data-title="TOOL · Mission Builder" data-tool="2">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 02</div>
+    <h2>Mission Statement <span class="hl">Builder</span></h2>
+    <div class="subhead">Toggle each of the nine components to see it light up inside Under Armour's improved mission — and watch the completeness score climb toward 9 / 9.</div>
+  </div>
+  <div class="tool-tag">Interactive · toggle the 9 components</div>
+  <div class="tool" id="tool_mission"></div>
+  <div class="fig">FIG 06 · 9 COMPONENTS</div>
+</section>
+
+<!-- ============ SLIDE 9 · IMPROVED MISSION ============ -->
+<section class="slide paper" data-title="Q4 · Improved mission">
+  <div class="pad">
+    <div class="eyebrow">Question 4 · Rewritten Mission</div>
+    <h2>A <span class="hl">nine-component</span> mission</h2>
+    <div class="rule"></div>
+    <div class="card" style="background:linear-gradient(150deg,#FCFDF9,#EEF3E2); padding:26px 30px;">
+      <div class="mono tiny hl-gold">PROPOSED MISSION STATEMENT</div>
+      <p style="font-family:var(--display); font-weight:300; font-size:25px; line-height:1.55; margin:14px 0 0; color:var(--ink);">
+        To empower athletes<sup style="color:var(--gold-deep);">①customers</sup> globally<sup style="color:var(--gold-deep);">③markets</sup> by continuously innovating in design and technology<sup style="color:var(--gold-deep);">④tech</sup>, providing high-performance products<sup style="color:var(--gold-deep);">②products</sup>, and fostering employee well-being<sup style="color:var(--gold-deep);">⑨employees</sup>. We contribute to society by supporting the communities in which we operate<sup style="color:var(--gold-deep);">⑧image</sup>, with a focus on underserved neighborhoods<sup style="color:var(--gold-deep);">⑥growth</sup>, reflecting a brand dedicated to improving athletic experiences with integrity and excellence<sup style="color:var(--gold-deep);">⑦philosophy</sup>.</p>
+    </div>
+    <div class="cardrow mt18">
+      <div class="card grow"><div class="mono tiny hl-gold">WHY IT'S BETTER</div>
+        <p class="small mt10 mb0" style="line-height:1.5;">It deliberately embeds the nine elements David et al. (2020) require, so it describes <b>who UA serves, what it makes, where, and how</b> — short-term and long-term — instead of a single inspirational claim.</p></div>
+      <div class="stat gold" style="flex:none; width:230px; display:flex; flex-direction:column; justify-content:center;">
+        <div class="k">8/9</div><div class="l">Components explicitly present (self-concept folded into philosophy &amp; products)</div></div>
+    </div>
+  </div>
+  <div class="fig">FIG 07 · MISSION+</div>
+</section>
+
+<!-- ============ SLIDE 10 · VISION ============ -->
+<section class="slide paper" data-title="Q5–Q6 · Vision">
+  <div class="pad">
+    <div class="eyebrow">Questions 5 &amp; 6 · Vision</div>
+    <h2>Sharpening the <span class="hl">vision</span></h2>
+    <div class="rule"></div>
+    <div class="grid2" style="height:400px;">
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="chip" style="background:var(--olive-tint);">Existing</div>
+        <p style="font-family:var(--display); font-weight:300; font-size:23px; line-height:1.45; margin:16px 0 0; color:var(--ink-soft);">
+          &ldquo;To empower athletes worldwide by offering innovative products.&rdquo;</p>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny muted mb0">Clear and global — but generic. It states <i>what</i> without a distinctive, futuristic ambition.</p>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; background:linear-gradient(155deg,#2A3D16,#3C5622); color:#EAF0DE; border:none;">
+        <div class="chip" style="background:rgba(214,160,59,.2); color:var(--gold); border-color:transparent;">Rewritten</div>
+        <p style="font-family:var(--display); font-weight:300; font-size:24px; line-height:1.48; margin:16px 0 0;">
+          &ldquo;To pioneer the future of athlete excellence through the relentless pursuit of <span style="color:var(--gold);">cutting-edge innovation</span> — setting new standards for technology, motivation, and unmatched performance.&rdquo;</p>
+        <div style="margin-top:auto; padding-top:14px; border-top:1px solid rgba(185,209,150,.25);">
+          <p class="tiny mb0" style="color:#AEBE96;">Clear · futuristic · concise · distinctive · inspiring — the five marks of an effective vision (David et al., 2020).</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 08 · VISION</div>
+</section>
+
+<!-- ============ SLIDE 11 · STRATEGY ============ -->
+<section class="slide paper" data-title="Q7 · Strategy">
+  <div class="pad">
+    <div class="eyebrow">Question 7 · Current Strategy</div>
+    <h2>How Under Armour <span class="hl">competes</span></h2>
+    <div class="subhead">Read from the case — not this year's headlines — UA's strategy is a divisional-by-region structure executing relentless product development backed by heavy marketing.</div>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="mono tiny hl-gold">STRUCTURE</div>
+        <p class="small mt10" style="line-height:1.5;">Finances reported across four geographic segments — <b>North America, EMEA, Asia, Latin America</b> — and run as a <b>divisional-by-region</b> organization, with one leader over North America and one over everything outside it.</p>
+        <div class="divline"></div>
+        <div class="legend"><span><i style="background:var(--pickle);"></i>North America</span><span><i style="background:var(--gold);"></i>EMEA</span><span><i style="background:var(--o);"></i>Asia</span><span><i style="background:var(--w);"></i>Latin America</span></div>
+      </div>
+      <div class="card">
+        <div class="mono tiny hl-gold">GENERIC STRATEGY</div>
+        <p class="small mt10" style="line-height:1.5;">A <b>differentiation</b> play built on <b>product development</b> (engineered, performance fabrics) followed by <b>heavy marketing</b> (endorsements + brand). Because UA holds no fabric patents, the moat is the <b>brand</b>, not the technology.</p>
+        <div class="divline"></div>
+        <p class="tiny muted mb0">This framing carries straight into the matching-stage matrices later in the deck.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 09 · STRATEGY</div>
+</section>
+
+<!-- ============ SLIDE 12 · DIVIDER: INTERNAL ============ -->
+<section class="slide dark" data-title="Part I · Internal Assessment">
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center;">
+    <div class="mono" style="font-size:120px; font-weight:800; color:rgba(185,209,150,.14); line-height:1;">I</div>
+    <div class="eyebrow" style="margin-top:-10px;">Part I</div>
+    <h1 style="font-size:62px; margin-top:10px;">Internal<br>Assessment</h1>
+    <p style="font-size:18px; color:#C7D6AC; max-width:720px; margin-top:16px; line-height:1.55;">
+      Twenty-two financial ratios, nine internal functions, and an IFE matrix that distills it all into a single strength-vs-weakness verdict.</p>
+    <div class="flex gap12 mt18">
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q8 · Ratios</span>
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q9 · Functions</span>
+      <span class="chip" style="background:rgba(214,160,59,.18); color:var(--gold); border-color:transparent;">Q10 · IFE = 2.87</span>
+    </div>
+  </div>
+  <div class="fig" style="color:var(--gold);">SECTION · INTERNAL</div>
+</section>
+
+<!-- ============ SLIDE 13 · FINANCIAL OVERVIEW ============ -->
+<section class="slide paper" data-title="Financial overview">
+  <div class="pad">
+    <div class="eyebrow">Reading the Numbers</div>
+    <h2>Revenue rose. <span class="hl">Profit collapsed.</span></h2>
+    <div class="subhead">The headline danger in the 2017 statements: a 3% revenue gain masked a swing from <b>+$257M</b> net income to a <b>–$48M</b> loss, driven by operating expenses up 21% and a 93% drop in EBIT.</div>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:330px;">
+      <div class="card" style="flex:1.15;">
+        <div class="mono tiny hl-gold">INCOME STATEMENT · FY16 → FY17 (USD 000s)</div>
+        <table class="dt mt10">
+          <tr><th>Line</th><th class="num">2016</th><th class="num">2017</th><th class="num">Δ%</th></tr>
+          <tr><td>Revenue</td><td class="num">4,825,335</td><td class="num">4,976,553</td><td class="num"><span class="badge s">+3.1</span></td></tr>
+          <tr><td>Cost of goods sold</td><td class="num">2,584,724</td><td class="num">2,737,830</td><td class="num"><span class="badge w">+5.9</span></td></tr>
+          <tr><td>Gross profit</td><td class="num">2,240,611</td><td class="num">2,238,723</td><td class="num"><span class="badge n">–0.1</span></td></tr>
+          <tr><td>Operating expenses</td><td class="num">1,823,140</td><td class="num">2,210,880</td><td class="num"><span class="badge w">+21.3</span></td></tr>
+          <tr><td>EBIT</td><td class="num">417,471</td><td class="num">27,843</td><td class="num"><span class="badge w">–93.3</span></td></tr>
+          <tr><td>Net income</td><td class="num">256,979</td><td class="num">(48,260)</td><td class="num"><span class="badge w">–118.8</span></td></tr>
+        </table>
+      </div>
+      <div class="card" style="flex:.85; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(160deg,#FCFDF9,#EEF3E2);">
+        <div class="mono tiny hl-gold">THE INVENTORY ALARM</div>
+        <div style="font-family:var(--display); font-weight:800; font-size:40px; color:var(--w); line-height:1.04; margin-top:12px;">$1.148B</div>
+        <div style="font-size:13px; color:var(--ink-soft); margin-top:9px; line-height:1.35;">Inventory by end of Q1 2018 (+26% YoY)</div>
+        <div class="divline"></div>
+        <p class="small muted mb0">Days-inventory-outstanding hit <b>159 days</b> and was projected to climb past 170–180 — a level not seen since the 2008–09 recession. Roughly <b>half</b> of UA's cash sits outside the U.S.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 10 · FINANCE</div>
+</section>
+
+<!-- ============ SLIDE 14 · TOOL 3 RATIO CALCULATOR ============ -->
+<section class="slide paper" data-title="TOOL · Ratio Calculator" data-tool="3">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 03</div>
+    <h2>Financial Ratio <span class="hl">Calculator</span></h2>
+    <div class="subhead">Type any figure from the statements — the ten ratios recompute instantly, and each one is flagged Strength, Weakness, or Neutral against a sensible benchmark.</div>
+  </div>
+  <div class="tool-tag">Interactive · edit any input</div>
+  <div class="tool" id="tool_ratio"></div>
+  <div class="fig">FIG 11 · RATIOS</div>
+</section>
+
+<!-- ============ SLIDE 15 · Q8 RATIOS TABLE ============ -->
+<section class="slide paper" data-title="Q8 · 22 ratios">
+  <div class="pad">
+    <div class="eyebrow">Question 8 · Financial Ratio Analysis</div>
+    <h2>Twenty-two ratios, <span class="hl">one verdict each</span></h2>
+    <div class="rule" style="margin-bottom:14px;"></div>
+    <div class="cardrow" style="height:404px;">
+      <div class="card scrollbox" style="flex:1.5; padding-top:14px;"><div id="ratios_table"></div></div>
+      <div class="card" style="flex:.8; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(160deg,#FCFDF9,#EEF3E2);">
+        <div class="mono tiny hl-gold">THE PATTERN</div>
+        <p class="small mt10" style="line-height:1.5;">Liquidity holds up — a <b>2.2 current ratio</b> means UA can cover short-term obligations without outside financing — and revenue still grew <b>3%</b>.</p>
+        <div class="divline"></div>
+        <p class="small mb0" style="line-height:1.5;">But profitability cratered: <b>return on assets and equity both went negative</b>, signaling that UA's resources and shareholder capital are no longer generating returns.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 12 · 22 RATIOS</div>
+</section>
+
+<!-- ============ SLIDE 16 · Q8 SIGNIFICANT S&W ============ -->
+<section class="slide paper" data-title="Q8 · Significant findings">
+  <div class="pad">
+    <div class="eyebrow">Question 8 · Carry-Down Factors</div>
+    <h2>What survives into the <span class="hl">IFE</span></h2>
+    <div class="subhead">Ratio analysis exists to feed the next layer. These are the most significant strengths and weaknesses carried down into the Internal Factor Evaluation.</div>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div class="card" style="border-left:4px solid var(--s);">
+        <div class="mono tiny" style="color:#3f6018; letter-spacing:.14em;">SIGNIFICANT STRENGTHS</div>
+        <ul class="clean tight mt10">
+          <li><b>Current ratio 2.2</b> — comfortable short-term solvency, no reliance on external financing.</li>
+          <li><b>Quick ratio 1.1</b> — covers liabilities even excluding inventory.</li>
+          <li><b>Revenue growth +3%</b> — top line still expanding despite headwinds.</li>
+          <li><b>Earnings growth +46%</b> &amp; healthy <b>inventory turnover 2.64×</b>.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--w);">
+        <div class="mono tiny" style="color:#8d3025; letter-spacing:.14em;">SIGNIFICANT WEAKNESSES</div>
+        <ul class="clean tight mt10">
+          <li><b>Net profit margin –0.97%</b> — the business is now unprofitable on sales.</li>
+          <li><b>Return on equity –2.4%</b> — net income can't cover shareholder capital.</li>
+          <li><b>Return on assets –1.3%</b> — poor returns on the asset base.</li>
+          <li><b>Interest coverage 0.73×</b> — EBIT no longer covers interest; rising debt-to-equity (0.98).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card mt18" style="display:flex; align-items:center; gap:18px; background:linear-gradient(120deg,#EEF3E2,#FCFDF9);">
+      <span class="chip nowrap" style="background:var(--gold-pale); color:var(--gold-deep); border-color:transparent;">PYRAMID RULE</span>
+      <p class="small mb0">Each of these becomes a weighted line in the IFE matrix — the analysis builds upward, never in isolation.</p>
+    </div>
+  </div>
+  <div class="fig">FIG 13 · CARRY-DOWN</div>
+</section>
+
+<!-- ============ SLIDE 17 · Q9 CULTURE & MANAGEMENT ============ -->
+<section class="slide paper" data-title="Q9 · Culture & Management">
+  <div class="pad">
+    <div class="eyebrow">Question 9 · Internal Functions (1 of 4)</div>
+    <h2>Culture &amp; <span class="hl">Management</span></h2>
+    <div class="rule"></div>
+    <div class="grid2" style="height:404px;">
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny hl-gold">CULTURE</div><span class="badge s">STRENGTH</span></div>
+        <p class="small mt10" style="line-height:1.55;">Built on innovation, athleticism, and competitive spirit. The "four wills" — act accountably, think like an entrepreneur, stay innovative, be a great teammate — anchor a clear identity. Region-based segments add cultural diversity and adaptability.</p>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny muted mb0"><b>Watch:</b> financial strain and executive departures could dent employee morale.</p>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny hl-gold">MANAGEMENT</div><span class="badge w">WEAKNESS</span></div>
+        <p class="small mt10" style="line-height:1.55;">Leadership is in flux — co-founder Kip Fulks took a sabbatical, and the footwear chief, head of women's/kids', and CMO all departed after weak results. New hires (e.g., COO Patrik Frisk, ex-Aldo CEO) signal a willingness to bring in fresh perspective.</p>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny muted mb0"><b>Note:</b> all eleven top executives are male — a governance and diversity gap.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 14 · INTERNAL 1/4</div>
+</section>
+
+<!-- ============ SLIDE 18 · Q9 MARKETING & FINANCE ============ -->
+<section class="slide paper" data-title="Q9 · Marketing & Finance">
+  <div class="pad">
+    <div class="eyebrow">Question 9 · Internal Functions (2 of 4)</div>
+    <h2>Marketing &amp; <span class="hl">Finance</span></h2>
+    <div class="rule"></div>
+    <div class="grid2" style="height:404px;">
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny hl-gold">MARKETING</div><span class="badge s">STRENGTH</span></div>
+        <p class="small mt10" style="line-height:1.55;">A genuine core competency. Bold, edgy branding rides the healthy-lifestyle megatrend; high-profile endorsements (Brady, Newton, Curry) plus broadcast, print, and social drive resonance. Grassroots camps and clinics build authenticity from the bottom up.</p>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny muted mb0">Direct-to-consumer climbed to <b>31%</b> of latest-quarter revenue — owning the customer relationship.</p>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny hl-gold">FINANCE / ACCOUNTING</div><span class="badge w">WEAKNESS</span></div>
+        <p class="small mt10" style="line-height:1.55;">Beyond the ratios: the stock fell ~30% (2016) then ~50% (2017); net income turned negative; DIO is rising fast. Growth leans heavily on <b>Dick's and Foot Locker</b> — a concentration risk as those retailers lose ground to Amazon and Walmart.</p>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny muted mb0">Higher operating costs and softer margins are the proximate cause of the 2017 loss.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 15 · INTERNAL 2/4</div>
+</section>
+
+<!-- ============ SLIDE 19 · Q9 PRODUCTION R&D MIS ============ -->
+<section class="slide paper" data-title="Q9 · Production · R&D · MIS">
+  <div class="pad">
+    <div class="eyebrow">Question 9 · Internal Functions (3 of 4)</div>
+    <h2>Operations, R&amp;D &amp; <span class="hl">Information Systems</span></h2>
+    <div class="rule"></div>
+    <div class="grid3" style="height:404px;">
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="mono tiny hl-gold">PRODUCTION / OPS</div>
+        <p class="small mt10" style="line-height:1.5;">A complex global supply chain delivering three engineered materials — ColdGear, AllSeasonGear, HeatGear — across diverse markets, demanding efficient, responsive operations.</p>
+        <span class="badge n" style="margin-top:auto;">NEUTRAL · complexity cuts both ways</span>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="mono tiny hl-gold">RESEARCH &amp; DEVELOPMENT</div>
+        <p class="small mt10" style="line-height:1.5;">Innovation is the brand's DNA — pioneering moisture-wicking, performance fabrics. Yet the swing to a <b>–$48M</b> loss raises a question about sustained R&amp;D investment under cost pressure.</p>
+        <span class="badge s" style="margin-top:auto;">STRENGTH · with a caution</span>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="mono tiny hl-gold">MANAGEMENT INFO SYSTEMS</div>
+        <p class="small mt10" style="line-height:1.5;">Connected Fitness — MapMyFitness, MyFitnessPal — turns UA into a data company too, using analytics to engage consumers and capture behavioral insight at scale.</p>
+        <span class="badge s" style="margin-top:auto;">STRENGTH · data advantage</span>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 16 · INTERNAL 3/4</div>
+</section>
+
+<!-- ============ SLIDE 20 · Q9 VALUE CHAIN & DCA ============ -->
+<section class="slide paper" data-title="Q9 · Value chain & advantage">
+  <div class="pad">
+    <div class="eyebrow">Question 9 · Internal Functions (4 of 4)</div>
+    <h2>Value chain &amp; the <span class="hl">distinctive advantage</span></h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:404px;">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="mono tiny hl-gold">VALUE CHAIN</div>
+        <p class="small mt10" style="line-height:1.55;">UA designs, makes, markets, and distributes apparel, footwear, and accessories worldwide. The push into <b>direct-to-consumer</b> sales and the acquisition of fitness platforms extend the chain — forging direct links to end users and diversifying revenue beyond wholesale.</p>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny muted mb0">Each acquired platform deepens the customer relationship and creates a switching cost.</p>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; background:linear-gradient(155deg,#2A3D16,#3C5622); color:#EAF0DE; border:none;">
+        <div class="mono tiny" style="color:var(--gold); letter-spacing:.14em;">DISTINCTIVE COMPETITIVE ADVANTAGE</div>
+        <p style="font-size:16.5px; line-height:1.55; margin-top:12px;">Innovative <b>fabric technology</b> + a <b>Connected Fitness</b> ecosystem. Early moisture-wicking leadership made UA a sought-after performance brand; the apps engage customers far beyond a single transaction, building a loyal base around the brand.</p>
+        <div style="margin-top:auto; padding-top:12px; border-top:1px solid rgba(185,209,150,.25);">
+          <p class="tiny mb0" style="color:#AEBE96;">Caveat: UA holds no fabric patents — the durable moat is brand, not formula.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 17 · INTERNAL 4/4</div>
+</section>
+
+<!-- ============ SLIDE 21 · TOOL 4 IFE BUILDER ============ -->
+<section class="slide paper" data-title="TOOL · IFE Builder" data-tool="4">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 04</div>
+    <h2>IFE Matrix <span class="hl">Builder</span></h2>
+    <div class="subhead">Ten strengths, ten weaknesses. Adjust any weight or rating and the weighted scores and total recompute live — the gauge shows where UA sits against the 2.5 midpoint.</div>
+  </div>
+  <div class="tool-tag">Interactive · set weights &amp; ratings</div>
+  <div class="tool" id="tool_ife"></div>
+  <div class="fig">FIG 18 · IFE</div>
+</section>
+
+<!-- ============ SLIDE 22 · Q10 IFE RESULT ============ -->
+<section class="slide paper" data-title="Q10 · IFE result">
+  <div class="pad">
+    <div class="eyebrow">Question 10 · Internal Factor Evaluation</div>
+    <h2>IFE verdict: <span class="hl">2.87</span></h2>
+    <div class="rule" style="margin-bottom:14px;"></div>
+    <div class="cardrow" style="height:404px;">
+      <div class="card scrollbox" style="flex:1.55; padding-top:14px;"><div id="ife_result"></div></div>
+      <div class="card" style="flex:.8; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(160deg,#FCFDF9,#EEF3E2);">
+        <div class="gauge-wrap"><div class="gnum">2.87</div><div class="glabel">Total weighted score</div></div>
+        <div class="divline"></div>
+        <p class="small mb0" style="line-height:1.55;">Above the <b>2.5</b> midpoint — UA's internal position is a <b>net strength</b>. The drivers are robust marketing (0.40), innovative product development (0.36), and the Connected Fitness platform (0.28); the drag is volatile financial performance and segment dependency.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 19 · IFE = 2.87</div>
+</section>
+
+<!-- ============ SLIDE 23 · DIVIDER: EXTERNAL ============ -->
+<section class="slide dark" data-title="Part II · External Assessment">
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center;">
+    <div class="mono" style="font-size:120px; font-weight:800; color:rgba(185,209,150,.14); line-height:1;">II</div>
+    <div class="eyebrow" style="margin-top:-10px;">Part II</div>
+    <h1 style="font-size:62px; margin-top:10px;">External<br>Assessment</h1>
+    <p style="font-size:18px; color:#C7D6AC; max-width:720px; margin-top:16px; line-height:1.55;">
+      The industry, the rivals, and the macro forces. A CPM scores UA against Nike and Adidas; an EFE matrix weighs every opportunity and threat into one number.</p>
+    <div class="flex gap12 mt18">
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q11 · Industry</span>
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q12 · CPM</span>
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q13 · Forces</span>
+      <span class="chip" style="background:rgba(214,160,59,.18); color:var(--gold); border-color:transparent;">Q14 · EFE = 2.81</span>
+    </div>
+  </div>
+  <div class="fig" style="color:var(--gold);">SECTION · EXTERNAL</div>
+</section>
+
+<!-- ============ SLIDE 24 · Q11 INDUSTRY ============ -->
+<section class="slide paper" data-title="Q11 · The industry">
+  <div class="pad">
+    <div class="eyebrow">Question 11 · Industry Landscape</div>
+    <h2>A big, fast-growing, <span class="hl">crowded</span> arena</h2>
+    <div class="rule"></div>
+    <div class="cardrow">
+      <div class="grid3" style="flex:1.5; align-content:start;">
+        <div class="stat gold"><div class="k">$231.7B</div><div class="l">Global sportswear market projected by 2024 — a rising tide</div></div>
+        <div class="stat"><div class="k">~65%</div><div class="l">UA sales through wholesale partners; ~31% direct-to-consumer</div></div>
+        <div class="stat"><div class="k">~10%</div><div class="l">Share of UA revenue from its largest customer, Dick's</div></div>
+        <div class="stat up"><div class="k">+3%</div><div class="l">UA FY2017 revenue growth — positive, but decelerating</div></div>
+        <div class="stat down"><div class="k">~50%</div><div class="l">UA share-price decline in 2017 as growth cooled</div></div>
+        <div class="stat"><div class="k">3</div><div class="l">Product lines: HeatGear, ColdGear, AllSeasonGear</div></div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; background:linear-gradient(160deg,#FCFDF9,#EEF3E2);">
+        <div class="mono tiny hl-gold">WHAT DRIVES THE INDUSTRY</div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li>A cultural shift toward <b>health, wellness and athleisure</b> keeps demand expanding worldwide.</li>
+          <li>Competition turns on <b>brand, innovation and marketing</b> far more than on price.</li>
+          <li>Heavy reliance on <b>wholesale retailers</b> exposes makers to a few powerful buyers.</li>
+          <li>Footwear and international markets are the <b>growth frontiers</b> — and where UA trails most.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 20 · EXTERNAL 1/3</div>
+</section>
+
+<!-- ============ SLIDE 25 · Q11 COMPETITORS ============ -->
+<section class="slide paper" data-title="Q11 · The rivals">
+  <div class="pad">
+    <div class="eyebrow">Question 11 · Key Competitors</div>
+    <h2>UA versus the <span class="hl">giants</span></h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:404px;">
+      <div class="card" style="flex:1; display:flex; flex-direction:column; background:linear-gradient(155deg,#2A3D16,#3C5622); color:#EAF0DE; border:none;">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--gold); letter-spacing:.16em;">NIKE</div><span class="badge" style="background:rgba(214,160,59,.2); color:var(--gold);">MARKET LEADER</span></div>
+        <div style="font-family:var(--display); font-weight:800; font-size:40px; margin-top:8px;">$34B+</div>
+        <div class="tiny" style="color:#AEBE96;">annual revenue — roughly 7× UA</div>
+        <p class="small mt10" style="line-height:1.5; color:#DDE8C8;">Dominant scale, the deepest endorsement roster, and a footwear franchise UA cannot yet match. Sets the pace on marketing spend and global reach.</p>
+        <div style="margin-top:auto; padding-top:10px; border-top:1px solid rgba(185,209,150,.25);">
+          <div class="tiny" style="color:#AEBE96;">CPM score</div><div class="mono" style="font-size:22px; color:var(--gold);">4.88</div></div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny hl-gold" style="letter-spacing:.16em;">ADIDAS</div><span class="badge n">STRONG #2</span></div>
+        <div style="font-family:var(--display); font-weight:800; font-size:40px; margin-top:8px; color:var(--pickle-darker);">#2</div>
+        <div class="tiny muted">global share — resurgent in footwear &amp; lifestyle</div>
+        <p class="small mt10" style="line-height:1.5;">A heritage brand with powerful momentum in streetwear and originals. Outspends and out-distributes UA across Europe and Asia.</p>
+        <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--olive-line);">
+          <div class="tiny muted">CPM score</div><div class="mono" style="font-size:22px; color:var(--pickle);">4.33</div></div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; border:2px solid var(--pickle);">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--pickle); letter-spacing:.16em;">UNDER ARMOUR</div><span class="badge s">CHALLENGER</span></div>
+        <div style="font-family:var(--display); font-weight:800; font-size:40px; margin-top:8px; color:var(--pickle-darker);">$4.98B</div>
+        <div class="tiny muted">strong brand, but smallest of the three</div>
+        <p class="small mt10" style="line-height:1.5;">Wins on performance-fabric heritage and Connected Fitness. The gap is scale, footwear and international depth — and no fabric patents to defend.</p>
+        <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--olive-line);">
+          <div class="tiny muted">CPM score</div><div class="mono" style="font-size:22px; color:var(--gold-deep);">3.18</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 21 · EXTERNAL 2/3</div>
+</section>
+
+<!-- ============ SLIDE 26 · TOOL 5 CPM ============ -->
+<section class="slide paper" data-title="TOOL · CPM Matrix" data-tool="5">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 05</div>
+    <h2>Competitive Profile <span class="hl">Matrix</span></h2>
+    <div class="subhead">Nine success factors, rated 1–4 for each rival. Change any rating and every weighted score and the three totals recompute instantly — see who leads, factor by factor.</div>
+  </div>
+  <div class="tool-tag">Interactive · rate each competitor</div>
+  <div class="tool" id="tool_cpm"></div>
+  <div class="fig">FIG 22 · CPM</div>
+</section>
+
+<!-- ============ SLIDE 27 · Q12 CPM RESULT ============ -->
+<section class="slide paper" data-title="Q12 · CPM result">
+  <div class="pad">
+    <div class="eyebrow">Question 12 · Competitive Profile Matrix</div>
+    <h2>Where UA <span class="hl">stands</span></h2>
+    <div class="rule" style="margin-bottom:14px;"></div>
+    <div class="cardrow" style="height:404px;">
+      <div class="card scrollbox" style="flex:1.5; padding-top:14px;"><div id="cpm_result"></div></div>
+      <div class="card" style="flex:.85; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(160deg,#FCFDF9,#EEF3E2);">
+        <div class="mono tiny hl-gold">THE TAKEAWAY</div>
+        <p class="small mt10" style="line-height:1.55;">On these nine factors Nike leads decisively, Adidas sits comfortably second, and UA trails — strongest on <b>brand image</b>, <b>global presence</b> and <b>distribution</b>, weakest on <b>product quality/innovation breadth</b>, <b>financial position</b> and <b>customer loyalty</b>.</p>
+        <div class="divline"></div>
+        <p class="tiny mb0 muted">A CPM compares relative position only; it does not declare any firm "good" or "bad" in absolute terms.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 23 · CPM TOTALS</div>
+</section>
+
+<!-- ============ SLIDE 28 · Q13 FORCES A ============ -->
+<section class="slide paper" data-title="Q13 · Economic & social forces">
+  <div class="pad">
+    <div class="eyebrow">Question 13 · External Forces (1 of 3)</div>
+    <h2>Economic &amp; <span class="hl">socio-cultural</span> forces</h2>
+    <div class="rule"></div>
+    <div class="grid2" style="height:392px;">
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--o); letter-spacing:.14em;">ECONOMIC</div><span class="badge o">OPPORTUNITY-LED</span></div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li>An <b>economic upturn</b> and rising discretionary income lift demand for premium athletic wear.</li>
+          <li>Growth of e-commerce widens UA's reachable market at lower distribution cost.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0"><span class="badge t" style="margin-right:6px;">THREAT</span>Downturns, inflation and currency swings squeeze margins and shopper budgets.</p>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--o); letter-spacing:.14em;">SOCIAL · CULTURAL · DEMOGRAPHIC</div><span class="badge o">OPPORTUNITY-LED</span></div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li>A cultural <b>emphasis on wellness</b> and a growing base of athletic-wear customers expand the core market.</li>
+          <li>Athleisure as everyday dress pulls performance brands into lifestyle wardrobes.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0"><span class="badge t" style="margin-right:6px;">THREAT</span>A taste shift away from athletic styles, or unfavorable demographic change, would erode demand.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 24 · EXTERNAL FORCES</div>
+</section>
+
+<!-- ============ SLIDE 29 · Q13 FORCES B ============ -->
+<section class="slide paper" data-title="Q13 · Political & tech forces">
+  <div class="pad">
+    <div class="eyebrow">Question 13 · External Forces (2 of 3)</div>
+    <h2>Political, legal &amp; <span class="hl">technological</span> forces</h2>
+    <div class="rule"></div>
+    <div class="grid2" style="height:392px;">
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--o); letter-spacing:.14em;">POLITICAL · GOVERNMENTAL · LEGAL</div></div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li><span class="badge o" style="margin-right:6px;">OPP</span><b>Political stability</b> in core markets and the chance to <b>collaborate with governments</b> on wellness programs.</li>
+          <li><span class="badge o" style="margin-right:6px;">OPP</span>Public-health pushes for <b>active lifestyles</b> create tailwinds for the category.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0"><span class="badge t" style="margin-right:6px;">THREAT</span>Political instability, new tariffs and shifting trade/legal rules complicate a global supply chain.</p>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--o); letter-spacing:.14em;">TECHNOLOGICAL</div></div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li><span class="badge o" style="margin-right:6px;">OPP</span><b>Technology integration</b> — wearables and the Connected Fitness apps deepen customer engagement.</li>
+          <li><span class="badge o" style="margin-right:6px;">OPP</span>Data from 200M+ app users informs product and marketing decisions.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0"><span class="badge t" style="margin-right:6px;">THREAT</span>Fast-moving tech means heavy, continuous investment just to keep pace — falling behind is costly.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 25 · EXTERNAL FORCES</div>
+</section>
+
+<!-- ============ SLIDE 30 · Q13 FORCES C ============ -->
+<section class="slide paper" data-title="Q13 · Environmental & competitive forces">
+  <div class="pad">
+    <div class="eyebrow">Question 13 · External Forces (3 of 3)</div>
+    <h2>Environmental &amp; <span class="hl">competitive</span> forces</h2>
+    <div class="rule"></div>
+    <div class="grid2" style="height:392px;">
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--o); letter-spacing:.14em;">NATURAL · ENVIRONMENTAL</div></div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li><span class="badge o" style="margin-right:6px;">OPP</span>Rising demand for <b>eco-friendly products</b> and <b>sustainable</b> activity rewards a credible green line.</li>
+          <li><span class="badge o" style="margin-right:6px;">OPP</span>Sustainability leadership can differentiate the brand with younger buyers.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0"><span class="badge t" style="margin-right:6px;">THREAT</span>Sourcing and sustainability scrutiny, plus natural disasters, can disrupt supply and reputation.</p>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; background:linear-gradient(160deg,#FCFDF9,#EEF3E2);">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--t); letter-spacing:.14em;">COMPETITIVE</div><span class="badge t">THREAT-LED</span></div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li><span class="badge t" style="margin-right:6px;">THREAT</span><b>Nike and Adidas</b> outspend and out-distribute UA, intensifying the fight for shelf and share.</li>
+          <li><span class="badge t" style="margin-right:6px;">THREAT</span>With <b>no fabric patents</b>, UA's innovations are quickly imitated by rivals.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0"><span class="badge o" style="margin-right:6px;">OPP</span>Global expansion into under-served markets is the clearest path to renewed growth.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 26 · EXTERNAL FORCES</div>
+</section>
+
+<!-- ============ SLIDE 31 · TOOL 6 EFE BUILDER ============ -->
+<section class="slide paper" data-title="TOOL · EFE Builder" data-tool="6">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 06</div>
+    <h2>EFE Matrix <span class="hl">Builder</span></h2>
+    <div class="subhead">Ten opportunities, ten threats. Set how well UA responds to each (rating 1–4); the weighted scores and total update live, and the gauge reads UA against the 2.5 midpoint.</div>
+  </div>
+  <div class="tool-tag">Interactive · set weights &amp; ratings</div>
+  <div class="tool" id="tool_efe"></div>
+  <div class="fig">FIG 27 · EFE</div>
+</section>
+
+<!-- ============ SLIDE 32 · Q14 EFE RESULT ============ -->
+<section class="slide paper" data-title="Q14 · EFE result">
+  <div class="pad">
+    <div class="eyebrow">Question 14 · External Factor Evaluation</div>
+    <h2>EFE verdict: <span class="hl">2.81</span></h2>
+    <div class="rule" style="margin-bottom:14px;"></div>
+    <div class="cardrow" style="height:404px;">
+      <div class="card scrollbox" style="flex:1.55; padding-top:14px;"><div id="efe_result"></div></div>
+      <div class="card" style="flex:.8; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(160deg,#FCFDF9,#EEF3E2);">
+        <div class="gauge-wrap"><div class="gnum">2.81</div><div class="glabel">Total weighted score</div></div>
+        <div class="divline"></div>
+        <p class="small mb0" style="line-height:1.55;">Above the <b>2.5</b> midpoint — UA responds to its external environment <b>better than average</b>. Wellness demand, healthy-lifestyle policy and tech integration are the strongest opportunities; competitive pressure and supply-chain risk are the heaviest threats.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 28 · EFE = 2.81</div>
+</section>
+
+<!-- ============ SLIDE 33 · DIVIDER: STRATEGY FORMULATION ============ -->
+<section class="slide dark" data-title="Part III · Strategy Formulation">
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center;">
+    <div class="mono" style="font-size:120px; font-weight:800; color:rgba(185,209,150,.14); line-height:1;">III</div>
+    <div class="eyebrow" style="margin-top:-10px;">Part III</div>
+    <h1 style="font-size:62px; margin-top:10px;">Strategy<br>Formulation</h1>
+    <p style="font-size:18px; color:#C7D6AC; max-width:740px; margin-top:16px; line-height:1.55;">
+      Internal and external findings now collide in the matching stage — SWOT, SPACE, IE and the Grand Strategy Matrix each point toward a coherent set of strategies.</p>
+    <div class="flex gap12 mt18" style="flex-wrap:wrap;">
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q15 · SWOT</span>
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q16 · Strategy types</span>
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q17 · SPACE</span>
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q18 · IE</span>
+      <span class="chip" style="background:rgba(214,160,59,.18); color:var(--gold); border-color:transparent;">Q19 · Grand Strategy</span>
+    </div>
+  </div>
+  <div class="fig" style="color:var(--gold);">SECTION · MATCHING</div>
+</section>
+
+<!-- ============ SLIDE 34 · TOOL 7 SWOT EXPLORER ============ -->
+<section class="slide paper" data-title="TOOL · SWOT Explorer" data-tool="7">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 07</div>
+    <h2>SWOT Strategy <span class="hl">Explorer</span></h2>
+    <div class="subhead">The matching stage in action. Click any quadrant to reveal how UA pairs internal factors with external ones — SO, WO, ST and WT — into concrete strategies.</div>
+  </div>
+  <div class="tool-tag">Interactive · click a quadrant</div>
+  <div class="tool" id="tool_swot"></div>
+  <div class="fig">FIG 29 · SWOT</div>
+</section>
+
+<!-- ============ SLIDE 35 · Q15 SWOT STRATEGIES ============ -->
+<section class="slide paper" data-title="Q15 · SWOT strategies">
+  <div class="pad">
+    <div class="eyebrow">Question 15 · SWOT-Derived Strategies</div>
+    <h2>Eight strategies, <span class="hl">four pairings</span></h2>
+    <div class="rule"></div>
+    <div class="grid2" style="height:392px;">
+      <div class="card" style="border-left:5px solid var(--s); display:flex; flex-direction:column;">
+        <div class="mono tiny" style="color:#3f6018; letter-spacing:.14em;">SO · STRENGTHS × OPPORTUNITIES</div>
+        <ul class="clean mt10" style="font-size:13.5px;">
+          <li>Leverage <b>global presence + robust marketing</b> (S) to launch products across expanding global markets (O).</li>
+          <li>Expand <b>Connected Fitness</b> accessibility and features (S) to drive partnerships and sales as wellness demand rises (O).</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:5px solid var(--o); display:flex; flex-direction:column;">
+        <div class="mono tiny" style="color:#27536b; letter-spacing:.14em;">WO · WEAKNESSES × OPPORTUNITIES</div>
+        <ul class="clean mt10" style="font-size:13.5px;">
+          <li>Channel resources into <b>product development</b> (W) to enter new markets and repair financial performance (O).</li>
+          <li>Form <b>strategic alliances</b> (W) to access new markets with the existing product range (O).</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:5px solid var(--t); display:flex; flex-direction:column;">
+        <div class="mono tiny" style="color:#8c5a16; letter-spacing:.14em;">ST · STRENGTHS × THREATS</div>
+        <ul class="clean mt10" style="font-size:13.5px;">
+          <li>Run <b>marketing campaigns</b> highlighting brand uniqueness (S) to blunt competitor pressure (T).</li>
+          <li>Strengthen <b>team sponsorships</b> (S) to defend visibility against Nike and Adidas (T).</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:5px solid var(--w); display:flex; flex-direction:column;">
+        <div class="mono tiny" style="color:#8d3025; letter-spacing:.14em;">WT · WEAKNESSES × THREATS</div>
+        <ul class="clean mt10" style="font-size:13.5px;">
+          <li>Improve <b>operational efficiency</b> (W) to cut costs and weather economic and competitive threats (T).</li>
+          <li>Diversify the <b>product portfolio</b> (W) to reduce dependency on specific segments (T).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 30 · SWOT 8 STRATEGIES</div>
+</section>
+
+<!-- ============ SLIDE 36 · Q16 STRATEGY TYPES ============ -->
+<section class="slide paper" data-title="Q16 · Strategy types">
+  <div class="pad">
+    <div class="eyebrow">Question 16 · Eleven Strategy Types Applied</div>
+    <h2>Every strategy type, <span class="hl">mapped to UA</span></h2>
+    <div class="rule" style="margin-bottom:12px;"></div>
+    <div class="scrollbox" style="height:398px; padding-right:8px;">
+      <table class="dt">
+        <thead><tr><th style="width:30%;">Strategy type</th><th>How Under Armour would apply it</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="2">INTEGRATION STRATEGIES</td></tr>
+          <tr><td><b>Forward Integration</b></td><td>Expand Connected Fitness and DTC channels to own more of the path to the customer.</td></tr>
+          <tr><td><b>Backward Integration</b></td><td>Tighten control of suppliers to enhance competitiveness and protect margins.</td></tr>
+          <tr><td><b>Horizontal Integration</b></td><td>Collaborate with or acquire complementary firms to accelerate international growth.</td></tr>
+          <tr class="grp"><td colspan="2">INTENSIVE STRATEGIES</td></tr>
+          <tr><td><b>Market Penetration</b></td><td>Strategic partnerships and marketing to deepen share in existing markets.</td></tr>
+          <tr><td><b>Market Development</b></td><td>Enhance team sponsorships to carry the brand into new geographic markets.</td></tr>
+          <tr><td><b>Product Development</b></td><td>Improve and broaden products to address competition and shifting consumer preferences.</td></tr>
+          <tr class="grp"><td colspan="2">DIVERSIFICATION STRATEGIES</td></tr>
+          <tr><td><b>Related Diversification</b></td><td>Exploit fabric and app technology to serve adjacent, related customer needs.</td></tr>
+          <tr><td><b>Unrelated Diversification</b></td><td>Apply core technology to less-related operations or categories.</td></tr>
+          <tr class="grp"><td colspan="2">DEFENSIVE STRATEGIES</td></tr>
+          <tr><td><b>Retrenchment</b></td><td>Improve operational efficiency and cut costs to restore profitability.</td></tr>
+          <tr><td><b>Divestiture</b></td><td>Shed underperforming units to mitigate pressure from established competitors.</td></tr>
+          <tr><td><b>Liquidation</b></td><td>A last resort — e.g., exit a late, under-performing eco-product line if it fails.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="fig">FIG 31 · 11 STRATEGY TYPES</div>
+</section>
+
+<!-- ============ SLIDE 37 · TOOL 8 SPACE PLOTTER ============ -->
+<section class="slide paper" data-title="TOOL · SPACE Matrix" data-tool="8">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 08</div>
+    <h2>SPACE Matrix <span class="hl">Plotter</span></h2>
+    <div class="subhead">Drag the four sliders — Financial Strength, Industry Strength, Environmental Stability and Competitive Advantage. The directional vector and recommended posture update live.</div>
+  </div>
+  <div class="tool-tag">Interactive · move the sliders</div>
+  <div class="tool" id="tool_space"></div>
+  <div class="fig">FIG 32 · SPACE</div>
+</section>
+
+<!-- ============ SLIDE 38 · Q17 SPACE INTERPRETATION ============ -->
+<section class="slide paper" data-title="Q17 · SPACE result">
+  <div class="pad">
+    <div class="eyebrow">Question 17 · SPACE Matrix</div>
+    <h2>Posture: <span class="hl">Aggressive</span></h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:392px;">
+      <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(155deg,#2A3D16,#3C5622); color:#EAF0DE; border:none;">
+        <div class="mono tiny" style="color:var(--gold); letter-spacing:.16em;">DIRECTIONAL VECTOR</div>
+        <div style="font-family:var(--mono); font-size:34px; margin-top:10px;">(+1.1, +0.2)</div>
+        <div class="tiny" style="color:#AEBE96; margin-top:4px;">points into the upper-right — the Aggressive quadrant</div>
+        <div class="divline" style="background:rgba(185,209,150,.25);"></div>
+        <p class="small mb0" style="line-height:1.55; color:#DDE8C8;">A strong industry position and competitive footing outweigh shaky financials. UA sits in the quadrant of firms that should <b>use internal strengths to pursue growth</b> — though the vector is close to the boundary, a reminder that the financial recovery is not yet complete.</p>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="mono tiny hl-gold">RECOMMENDED STRATEGIES</div>
+        <ul class="clean mt10" style="font-size:14.5px;">
+          <li><b>Market penetration</b> — push harder in existing markets.</li>
+          <li><b>Market development</b> — carry the brand into new geographies.</li>
+          <li><b>Product development</b> — extend the performance and footwear range.</li>
+          <li><b>Diversification</b> — apply technology to adjacent categories.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0 muted">Aggressive firms are well-positioned to take advantage of external opportunities and pursue growth on multiple fronts.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 33 · SPACE = AGGRESSIVE</div>
+</section>
+
+<!-- ============ SLIDE 39 · TOOL 9 IE PLOTTER ============ -->
+<section class="slide paper" data-title="TOOL · IE Matrix" data-tool="9">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 09</div>
+    <h2>Internal–External <span class="hl">Matrix</span></h2>
+    <div class="subhead">The IFE total sets the horizontal position, the EFE total the vertical. Adjust either score and watch UA's dot move across the nine cells — each cell prescribes a strategy family.</div>
+  </div>
+  <div class="tool-tag">Interactive · set IFE &amp; EFE</div>
+  <div class="tool" id="tool_ie"></div>
+  <div class="fig">FIG 34 · IE</div>
+</section>
+
+<!-- ============ SLIDE 40 · Q18 IE INTERPRETATION ============ -->
+<section class="slide paper" data-title="Q18 · IE result">
+  <div class="pad">
+    <div class="eyebrow">Question 18 · Internal–External Matrix</div>
+    <h2>Cell V: <span class="hl">Hold &amp; Maintain</span></h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:392px;">
+      <div class="grid2" style="flex:1.1; align-content:start;">
+        <div class="stat"><div class="k">2.87</div><div class="l">IFE total — horizontal axis (internal)</div></div>
+        <div class="stat"><div class="k">2.81</div><div class="l">EFE total — vertical axis (external)</div></div>
+        <div class="stat gold" style="grid-column:1 / -1;"><div class="k">Cell V</div><div class="l">Both scores land in the middle band → the central "Hold and Maintain" cell</div></div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="mono tiny hl-gold">WHAT CELL V PRESCRIBES</div>
+        <ul class="clean mt10" style="font-size:14.5px;">
+          <li><b>Market penetration</b> — defend and grow share in current markets.</li>
+          <li><b>Product development</b> — refresh and extend the line to stay relevant.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0">Cells I–IV say "grow and build"; V–VII say "hold and maintain"; VIII–IX say "harvest or divest." UA's middling-but-positive scores justify a measured, build-on-strength posture rather than aggressive expansion or retreat.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 35 · IE = CELL V</div>
+</section>
+
+<!-- ============ SLIDE 41 · TOOL 10 GSM PLOTTER ============ -->
+<section class="slide paper" data-title="TOOL · Grand Strategy Matrix" data-tool="10">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 10</div>
+    <h2>Grand Strategy <span class="hl">Matrix</span></h2>
+    <div class="subhead">Two axes: competitive position and market growth. Toggle UA's standing on each and the quadrant — and its ordered list of recommended strategies — updates instantly.</div>
+  </div>
+  <div class="tool-tag">Interactive · set the two axes</div>
+  <div class="tool" id="tool_gsm"></div>
+  <div class="fig">FIG 36 · GRAND STRATEGY</div>
+</section>
+
+<!-- ============ SLIDE 42 · Q19 GSM INTERPRETATION ============ -->
+<section class="slide paper" data-title="Q19 · Grand Strategy result">
+  <div class="pad">
+    <div class="eyebrow">Question 19 · Grand Strategy Matrix</div>
+    <h2>Quadrant II: <span class="hl">grow, but reposition</span></h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:392px;">
+      <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(155deg,#2A3D16,#3C5622); color:#EAF0DE; border:none;">
+        <div class="mono tiny" style="color:var(--gold); letter-spacing:.16em;">POSITION</div>
+        <p style="font-family:var(--display); font-weight:300; font-size:25px; line-height:1.35; margin:14px 0 0;">Rapid market growth, but a <span style="color:var(--gold);">weaker competitive position</span> than the market leaders.</p>
+        <div class="divline" style="background:rgba(185,209,150,.25);"></div>
+        <p class="small mb0" style="line-height:1.55; color:#DDE8C8;">The sportswear market is expanding quickly, yet UA trails Nike and Adidas. Quadrant II firms must <b>evaluate their current approach</b> — the market is attractive, so the task is to compete more effectively, not to exit.</p>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="mono tiny hl-gold">RECOMMENDED STRATEGIES (IN ORDER)</div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li><b>Market development</b> &amp; <b>market penetration</b> — chase the growth.</li>
+          <li><b>Product development</b> — sharpen the offering.</li>
+          <li><b>Horizontal integration</b> — partner or combine for scale.</li>
+          <li><b>Divestiture / liquidation</b> — only if a unit cannot be made competitive.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0 muted">The first moves echo SPACE and IE — penetration and product development recur across all three tools, a strong signal of fit.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 37 · GSM = QUADRANT II</div>
+</section>
+
+<!-- ============ SLIDE 43 · DIVIDER: DECISION ============ -->
+<section class="slide dark" data-title="Part IV · Decision & Recommendation">
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center;">
+    <div class="mono" style="font-size:120px; font-weight:800; color:rgba(185,209,150,.14); line-height:1;">IV</div>
+    <div class="eyebrow" style="margin-top:-10px;">Part IV</div>
+    <h1 style="font-size:62px; margin-top:10px;">Decision &amp;<br>Recommendation</h1>
+    <p style="font-size:18px; color:#C7D6AC; max-width:740px; margin-top:16px; line-height:1.55;">
+      The QSPM puts two finalist strategies head-to-head on every weighted factor, producing the one quantitative ranking in the whole analysis — and the recommendation that follows from it.</p>
+    <div class="flex gap12 mt18">
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q20 · QSPM</span>
+      <span class="chip" style="background:rgba(255,255,255,.06); color:#C7D6AC; border-color:rgba(185,209,150,.2);">Q21 · Recommendation</span>
+      <span class="chip" style="background:rgba(214,160,59,.18); color:var(--gold); border-color:transparent;">Q22 · vs. current strategy</span>
+    </div>
+  </div>
+  <div class="fig" style="color:var(--gold);">SECTION · DECISION</div>
+</section>
+
+<!-- ============ SLIDE 44 · TOOL 11 QSPM ============ -->
+<section class="slide paper" data-title="TOOL · QSPM" data-tool="11">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 11</div>
+    <h2>QSPM <span class="hl">Decision Engine</span></h2>
+    <div class="subhead">Two finalist strategies, scored on every key factor. Set each Attractiveness Score (1–4) and the tool computes Total Attractiveness Scores and the two grand totals — the higher total wins.</div>
+  </div>
+  <div class="tool-tag">Interactive · score attractiveness</div>
+  <div class="tool" id="tool_qspm"></div>
+  <div class="fig">FIG 38 · QSPM</div>
+</section>
+
+<!-- ============ SLIDE 45 · Q20 QSPM RESULT ============ -->
+<section class="slide paper" data-title="Q20 · QSPM result">
+  <div class="pad">
+    <div class="eyebrow">Question 20 · Quantitative Strategic Planning Matrix</div>
+    <h2>The winner: <span class="hl">Innovative Product Development</span></h2>
+    <div class="rule" style="margin-bottom:14px;"></div>
+    <div class="cardrow" style="height:404px;">
+      <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; background:linear-gradient(160deg,#FCFDF9,#EEF3E2); position:relative;">
+        <div class="mono tiny" style="position:absolute; top:16px; left:18px; color:var(--pickle); letter-spacing:.14em;">STRATEGY A</div>
+        <div style="font-family:var(--display); font-weight:800; font-size:17px; color:var(--pickle-darker); text-align:center; line-height:1.2;">Innovative Product<br>Development</div>
+        <div id="qspm_a" style="font-family:var(--mono); font-size:54px; color:var(--pickle); margin-top:8px;">—</div>
+        <div class="tiny muted">sum of TAS</div>
+        <div class="badge s" style="margin-top:10px;">RECOMMENDED</div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative;">
+        <div class="mono tiny" style="position:absolute; top:16px; left:18px; color:var(--ink-faint); letter-spacing:.14em;">STRATEGY B</div>
+        <div style="font-family:var(--display); font-weight:800; font-size:17px; color:var(--ink-soft); text-align:center; line-height:1.2;">Global<br>Expansion</div>
+        <div id="qspm_b" style="font-family:var(--mono); font-size:54px; color:var(--ink-faint); margin-top:8px;">—</div>
+        <div class="tiny muted">sum of TAS</div>
+      </div>
+      <div class="card" style="flex:1.15; display:flex; flex-direction:column; justify-content:center;">
+        <div class="mono tiny hl-gold">READING THE RESULT</div>
+        <p class="small mt10" style="line-height:1.55;">Both strategies are viable, but <b>Innovative Product Development</b> earns the higher total — UA's heavily-weighted strengths sit in technology, product range and the Connected Fitness platform, where this strategy scores best.</p>
+        <div class="divline"></div>
+        <p class="tiny mb0 muted">Open the tool on the previous slide to change any score and watch the totals — and the verdict — respond.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 39 · QSPM TOTALS</div>
+</section>
+
+<!-- ============ SLIDE 46 · Q21 RECOMMENDATION ============ -->
+<section class="slide paper" data-title="Q21 · Recommendation">
+  <div class="pad">
+    <div class="eyebrow">Question 21 · Final Recommendation</div>
+    <h2>Compete on <span class="hl">customer retention</span></h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:392px;">
+      <div class="card" style="flex:1.2; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(155deg,#2A3D16,#3C5622); color:#EAF0DE; border:none;">
+        <div class="mono tiny" style="color:var(--gold); letter-spacing:.16em;">THE RECOMMENDATION</div>
+        <p style="font-family:var(--display); font-weight:300; font-size:27px; line-height:1.4; margin:14px 0 0;">Build a <span style="color:var(--gold);">customer-retention engine</span> — loyalty programs, deeper Connected Fitness engagement, and marketing that rewards the brand's most committed athletes.</p>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="mono tiny hl-gold">WHY IT FOLLOWS FROM THE ANALYSIS</div>
+        <ul class="clean mt10" style="font-size:14px;">
+          <li>It <b>builds on the QSPM winner</b> — innovation and product development feed a loyalty loop.</li>
+          <li>It uses UA's strongest assets: <b>Connected Fitness</b>, robust marketing and a passionate community.</li>
+          <li>Retention is <b>cheaper than acquisition</b> — vital while financials recover.</li>
+          <li>Continued <b>investment in technology</b> keeps the brand relevant against bigger-spending rivals.</li>
+        </ul>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0 muted">Penetration, product development and tech investment recurred across SPACE, IE and GSM — retention operationalizes them around the customer.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 40 · RECOMMENDATION</div>
+</section>
+
+<!-- ============ SLIDE 47 · Q22 COMPARISON ============ -->
+<section class="slide paper" data-title="Q22 · vs. current strategy">
+  <div class="pad">
+    <div class="eyebrow">Question 22 · Recommendation vs. Current Strategy</div>
+    <h2>From <span class="hl">differentiation</span> to loyalty</h2>
+    <div class="rule"></div>
+    <div class="cardrow" style="height:392px;">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="flex jb ac"><div class="mono tiny muted" style="letter-spacing:.14em;">CURRENT STRATEGY</div><span class="badge n">TODAY</span></div>
+        <div style="font-family:var(--display); font-weight:800; font-size:26px; color:var(--ink-soft); margin-top:10px;">Differentiation</div>
+        <p class="small mt10" style="line-height:1.5;">UA competes chiefly by setting its products apart — performance fabric, bold design, and high-profile athlete endorsements. The focus is on <b>what the product is</b>.</p>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0 muted">Effective for building the brand, but vulnerable when rivals out-spend and imitate, and when growth slows.</p>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; width:64px;">
+        <div class="mono" style="font-size:34px; color:var(--gold);">→</div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; border:2px solid var(--pickle);">
+        <div class="flex jb ac"><div class="mono tiny" style="color:var(--pickle); letter-spacing:.14em;">RECOMMENDED STRATEGY</div><span class="badge s">PROPOSED</span></div>
+        <div style="font-family:var(--display); font-weight:800; font-size:26px; color:var(--pickle-darker); margin-top:10px;">Customer Retention</div>
+        <p class="small mt10" style="line-height:1.5;">Keep differentiating, but shift the center of gravity to <b>who stays</b> — loyalty, community and lifetime value via Connected Fitness and rewards.</p>
+        <div class="divline" style="margin-top:auto;"></div>
+        <p class="tiny mb0"><b>The shift:</b> differentiation wins the first sale; retention compounds every sale after it — a more durable edge as the market matures.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fig">FIG 41 · STRATEGY SHIFT</div>
+</section>
+
+<!-- ============ SLIDE 48 · TOOL 12 QUIZ ============ -->
+<section class="slide paper" data-title="TOOL · Knowledge Check" data-tool="12">
+  <div class="pad">
+    <div class="eyebrow">Interactive Tool 12</div>
+    <h2>Knowledge <span class="hl">Check</span></h2>
+    <div class="subhead">Seven questions drawn straight from this analysis. Pick an answer to see whether it's right and why — your score tracks as you go.</div>
+  </div>
+  <div class="tool-tag">Interactive · test yourself</div>
+  <div class="tool" id="tool_quiz"></div>
+  <div class="fig">FIG 42 · QUIZ</div>
+</section>
+
+<!-- ============ SLIDE 49 · KEY TAKEAWAYS + REFERENCES ============ -->
+<section class="slide dark" data-title="Key takeaways & references">
+  <div class="pad">
+    <div class="eyebrow">Synthesis</div>
+    <h1 style="font-size:46px; margin-top:8px;">Key takeaways</h1>
+    <div class="cardrow mt14" style="height:360px;">
+      <div class="card scrollbox" style="flex:1.4; background:rgba(255,255,255,.04); border-color:rgba(185,209,150,.18);">
+        <ul class="clean" style="font-size:14.5px;">
+          <li style="color:#DDE8C8;">UA is a <b style="color:var(--gold);">strong brand in a fragile financial moment</b> — IFE 2.87 and EFE 2.81 both clear the midpoint, but only just.</li>
+          <li style="color:#DDE8C8;">Against Nike (4.88) and Adidas (4.33), UA's CPM of <b style="color:var(--gold);">3.18</b> confirms a challenger, not a leader.</li>
+          <li style="color:#DDE8C8;">SPACE says <b style="color:var(--gold);">Aggressive</b>, IE says <b style="color:var(--gold);">Hold &amp; Maintain</b> (Cell V), GSM says <b style="color:var(--gold);">Quadrant II</b> — all converge on penetration and product development.</li>
+          <li style="color:#DDE8C8;">The QSPM favors <b style="color:var(--gold);">Innovative Product Development</b>, which feeds the final call.</li>
+          <li style="color:#DDE8C8;">Recommendation: pivot the emphasis from differentiation to <b style="color:var(--gold);">customer retention</b> — compounding loyalty on top of innovation.</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1; background:rgba(255,255,255,.04); border-color:rgba(185,209,150,.18); display:flex; flex-direction:column;">
+        <div class="mono tiny" style="color:var(--gold); letter-spacing:.16em;">REFERENCES</div>
+        <p class="tiny" style="color:#AEBE96; margin-top:12px; line-height:1.6;">David, F. R., David, F. R., &amp; David, M. E. (2020). <em>Strategic Management: A Competitive Advantage Approach, Concepts and Cases</em> (17th ed.). Pearson.</p>
+        <p class="tiny" style="color:#AEBE96; line-height:1.6;">Under Armour, Inc. (2018). <em>Form 10-K &amp; company case exhibits.</em></p>
+        <p class="tiny" style="color:#AEBE96; line-height:1.6;">Course case materials, MGMT 497 — Strategic Management.</p>
+        <div style="margin-top:auto; padding-top:12px; border-top:1px solid rgba(185,209,150,.2);">
+          <div class="tiny" style="color:#AEBE96;">Prepared by</div>
+          <div style="font-size:16px; color:#EAF0DE; font-weight:700;">Naomie Bambara · St. Cloud State University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fig" style="color:var(--gold);">END · UA-2018 / STRAT-REVIEW</div>
+</section>
+
+<!-- =========================================================
+                    NAVIGATION CHROME
+     ========================================================= -->
+<div id="bar"><i></i></div>
+<nav id="nav">
+  <button id="prev" title="Previous (←)">‹</button>
+  <div class="count"><b id="cur">1</b> / <span id="tot">49</span></div>
+  <button id="next" title="Next (→)">›</button>
+</nav>
+<button id="menuToggle" title="Overview">☰</button>
+<div id="hint">← / → to navigate · ☰ for overview</div>
+<div id="menu">
+  <button id="menuClose" title="Close">✕</button>
+  <h3>Under Armour — Strategic Case Analysis</h3>
+  <div class="msub">49 slides · 12 interactive tools · jump to any section</div>
+  <div class="mgrid" id="mgrid"></div>
+</div>
+
+<script>
+/* ============================================================
+   UNDER ARMOUR STRATEGIC DECK — application script
+   Vanilla JS · no dependencies
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---------- tiny DOM helper ---------- */
+function mk(tag, props, kids){
+  var e=document.createElement(tag);
+  if(props){ for(var k in props){
+    if(k==="class") e.className=props[k];
+    else if(k==="html") e.innerHTML=props[k];
+    else if(k==="text") e.textContent=props[k];
+    else if(k.slice(0,2)==="on" && typeof props[k]==="function") e.addEventListener(k.slice(2),props[k]);
+    else if(k==="style") e.setAttribute("style",props[k]);
+    else e.setAttribute(k,props[k]);
+  }}
+  if(kids){ (Array.isArray(kids)?kids:[kids]).forEach(function(c){
+    if(c==null) return;
+    e.appendChild(typeof c==="string"?document.createTextNode(c):c);
+  });}
+  return e;
+}
+function $(sel,ctx){ return (ctx||document).querySelector(sel); }
+function fmt(n){ return n.toLocaleString("en-US"); }
+function f2(n){ return (Math.round(n*100)/100).toFixed(2); }
+
+/* ============================================================
+   DATA
+   ============================================================ */
+var DATA = {};
+
+/* ---- IFE: 10 strengths + 10 weaknesses ---- */
+DATA.ife = {
+  strengths:[
+    ["Innovative product development",0.09,4],
+    ["Athlete endorsements",0.05,3],
+    ["Global presence",0.05,3],
+    ["Extensive product range",0.05,3],
+    ["Connected Fitness platform",0.07,4],
+    ["Athlete & team sponsorships",0.05,3],
+    ["Robust marketing",0.10,4],
+    ["Direct-to-consumer sales growth",0.05,3],
+    ["Healthy inventory turnover",0.06,4],
+    ["Good current ratio",0.05,4]
+  ],
+  weaknesses:[
+    ["Financial struggles in North America",0.04,2],
+    ["Share-price volatility",0.05,2],
+    ["Departure of key figures",0.04,2],
+    ["Dependency on sporting-goods retailers",0.04,2],
+    ["Dependency on specific segments",0.03,1],
+    ["Lower market share vs rivals",0.05,2],
+    ["Brand-identity changes",0.04,2],
+    ["Negative return on assets",0.03,1],
+    ["Declines in net income",0.03,1],
+    ["Operational issues",0.03,1]
+  ]
+};
+
+/* ---- EFE: 10 opportunities + 10 threats ---- */
+DATA.efe = {
+  opportunities:[
+    ["Rising base of athletic-wear customers",0.05,4],
+    ["Cultural emphasis on wellness",0.05,4],
+    ["Economic upturn",0.05,4],
+    ["Global expansion into diverse markets",0.04,3],
+    ["Technology integration",0.05,3],
+    ["Demand for eco-friendly products",0.05,3],
+    ["Political stability in core markets",0.06,3],
+    ["Popularity of sustainable activities",0.04,3],
+    ["Government emphasis on healthy lifestyles",0.06,4],
+    ["Collaboration with governments",0.07,3]
+  ],
+  threats:[
+    ["Economic downturn / inflation",0.05,2],
+    ["Demographic shifts",0.05,2],
+    ["Cultural shift away from athletic wear",0.06,2],
+    ["Sourcing & sustainability concerns",0.05,2],
+    ["Geopolitical tensions",0.05,2],
+    ["Political instability",0.05,2],
+    ["Natural disasters",0.06,2],
+    ["Government interventions",0.05,2],
+    ["Legal & regulatory exposure",0.05,2],
+    ["Pace of technological change",0.05,2]
+  ]
+};
+
+/* ---- CPM: 9 factors; ratings 1-4 for UA / Nike / Adidas ---- */
+DATA.cpm = {
+  cols:["Under Armour","Nike","Adidas"],
+  scale:5,
+  rows:[
+    ["Product quality & innovation",0.12,2,4,4],
+    ["Marketing & advertising",0.10,3,5,3],
+    ["Brand image",0.11,4,5,5],
+    ["Global presence",0.12,4,5,4],
+    ["Financial position",0.12,3,5,5],
+    ["Distribution network",0.11,4,5,4],
+    ["Product diversity",0.12,3,5,5],
+    ["Customer relations",0.08,4,5,5],
+    ["Customer loyalty",0.12,2,5,4]
+  ]
+};
+
+/* ---- QSPM: factors with weight + AS for strategy A / B ---- */
+DATA.qspm = {
+  A:"Innovative Product Development",
+  B:"Global Expansion",
+  groups:[
+    {name:"KEY INTERNAL FACTORS", rows:[
+      ["Innovative product development",0.09,4,2],
+      ["Connected Fitness platform",0.07,4,2],
+      ["Robust marketing",0.10,3,3],
+      ["Extensive product range",0.05,4,2],
+      ["Global presence",0.05,2,4],
+      ["Dependency on specific segments",0.03,3,2],
+      ["Declines in net income",0.03,2,3],
+      ["Lower market share vs rivals",0.05,2,3]
+    ]},
+    {name:"KEY EXTERNAL FACTORS", rows:[
+      ["Technology integration",0.05,4,2],
+      ["Rising athletic-wear customers",0.05,3,3],
+      ["Global expansion into diverse markets",0.04,2,4],
+      ["Government emphasis on healthy lifestyles",0.06,3,3],
+      ["Competitive pressure (Nike/Adidas)",0.06,3,2],
+      ["Political instability",0.05,3,1]
+    ]}
+  ]
+};
+
+/* ---- 22 financial ratios for the static table ---- */
+DATA.ratios = [
+  ["LIQUIDITY",null,null,null],
+  ["Current ratio","2.20","×","s"],
+  ["Quick (acid-test) ratio","1.11","×","s"],
+  ["LEVERAGE",null,null,null],
+  ["Debt-to-total-assets","0.50","×","n"],
+  ["Debt-to-equity","0.98","×","w"],
+  ["Times-interest-earned","0.73","×","w"],
+  ["Long-term-debt-to-equity","0.42","×","n"],
+  ["ACTIVITY",null,null,null],
+  ["Inventory turnover","2.64","×","s"],
+  ["Total-assets turnover","1.24","×","s"],
+  ["Fixed-assets turnover","6.48","×","n"],
+  ["Accounts-receivable turnover","8.60","×","n"],
+  ["Days inventory outstanding","159","days","w"],
+  ["PROFITABILITY",null,null,null],
+  ["Gross profit margin","45.0","%","s"],
+  ["Operating profit margin","0.56","%","w"],
+  ["Net profit margin","-0.97","%","w"],
+  ["Return on assets (ROA)","-1.20","%","w"],
+  ["Return on equity (ROE)","-2.39","%","w"],
+  ["GROWTH",null,null,null],
+  ["Revenue growth (YoY)","+3.13","%","s"],
+  ["Net-income change (YoY)","-118.8","%","w"],
+  ["MARKET",null,null,null],
+  ["Earnings per share (diluted)","-0.11","$","w"],
+  ["Price-to-earnings (P/E)","38.34","×","s"],
+  ["Price-to-book","3.90","×","n"],
+  ["Dividend yield","0.00","%","n"]
+];
+
+/* ---- Revenue Explorer data ($ thousands) ---- */
+DATA.rev = {
+  product:[
+    ["Apparel",2801062,3229142,3287121],
+    ["Footwear",677744,1010693,1037840],
+    ["Accessories",346885,406614,445838],
+    ["License & Connected Fitness",137622,178886,205754]
+  ],
+  region:[
+    ["North America",3802406],
+    ["EMEA",469996],
+    ["Asia-Pacific",433650],
+    ["Latin America",181673],
+    ["Connected Fitness",101870]
+  ],
+  years:["2015","2016","2017"]
+};
+
+/* ---- Mission Builder: 9 components + tagged statement ---- */
+DATA.mission = {
+  comps:[
+    ["Customers","athletes"],
+    ["Products / services","high-performance products"],
+    ["Markets","globally"],
+    ["Technology","design and technology"],
+    ["Survival, growth & profitability","underserved neighborhoods"],
+    ["Philosophy","integrity and excellence"],
+    ["Self-concept","a brand dedicated to athletic experiences"],
+    ["Public image","supporting the communities"],
+    ["Employees","employee well-being"]
+  ],
+  /* statement as ordered tokens; index = which component lights it (-1 = plain) */
+  tokens:[
+    ["To empower ",-1],["athletes",0],[" globally",2],
+    [" by continuously innovating in ",-1],["design and technology",3],
+    [", providing ",-1],["high-performance products",1],
+    [", and fostering ",-1],["employee well-being",8],
+    [". We contribute to society by ",-1],["supporting the communities",7],
+    [" in which we operate, with a focus on ",-1],["underserved neighborhoods",4],
+    [", reflecting ",-1],["a brand dedicated to athletic experiences",6],
+    [" with ",-1],["integrity and excellence",5],[".",-1]
+  ]
+};
+
+/* ---- SWOT Explorer strategies ---- */
+DATA.swot = {
+  SO:{title:"SO · Strengths × Opportunities",color:"var(--s)",items:[
+    "Leverage global presence + robust marketing to launch products across expanding global markets.",
+    "Expand Connected Fitness accessibility and features to drive partnerships and sales as wellness demand rises."]},
+  WO:{title:"WO · Weaknesses × Opportunities",color:"var(--o)",items:[
+    "Channel resources into product development to enter new markets and repair financial performance.",
+    "Form strategic alliances to access new markets with the existing product range."]},
+  ST:{title:"ST · Strengths × Threats",color:"var(--t)",items:[
+    "Run marketing campaigns highlighting brand uniqueness to blunt competitor pressure.",
+    "Strengthen team sponsorships to defend visibility against Nike and Adidas."]},
+  WT:{title:"WT · Weaknesses × Threats",color:"var(--w)",items:[
+    "Improve operational efficiency to cut costs and weather economic and competitive threats.",
+    "Diversify the product portfolio to reduce dependency on specific segments."]}
+};
+
+/* ---- Quiz ---- */
+DATA.quiz = [
+  {q:"What is Under Armour's IFE total weighted score?",
+   opts:["1.92","2.87","3.45","4.01"],a:1,
+   why:"UA's IFE totals 2.87 — above the 2.5 midpoint, so its internal position is a net strength."},
+  {q:"In the CPM, which firm scores highest?",
+   opts:["Under Armour","Adidas","Nike","They tie"],a:2,
+   why:"Nike leads the CPM (~4.88), ahead of Adidas (~4.33) and Under Armour (~3.18)."},
+  {q:"Which cell of the IE Matrix does Under Armour occupy?",
+   opts:["Cell I — Grow & Build","Cell V — Hold & Maintain","Cell IX — Harvest","Cell III — Grow & Build"],a:1,
+   why:"IFE 2.87 and EFE 2.81 both fall in the middle band, placing UA in Cell V: Hold and Maintain."},
+  {q:"What posture does the SPACE Matrix recommend for UA?",
+   opts:["Defensive","Conservative","Competitive","Aggressive"],a:3,
+   why:"UA's vector points into the upper-right Aggressive quadrant — strong position outweighs weak financials."},
+  {q:"Which quadrant of the Grand Strategy Matrix fits UA?",
+   opts:["Quadrant I","Quadrant II","Quadrant III","Quadrant IV"],a:1,
+   why:"Rapid market growth but a weaker competitive position places UA in Quadrant II."},
+  {q:"Which strategy wins the QSPM comparison?",
+   opts:["Global Expansion","Innovative Product Development","Retrenchment","Liquidation"],a:1,
+   why:"Innovative Product Development earns the higher total attractiveness score, given UA's tech and product strengths."},
+  {q:"What is the report's final strategic recommendation?",
+   opts:["Cost leadership","Customer retention","Divestiture","Unrelated diversification"],a:1,
+   why:"The recommendation is to shift emphasis toward customer retention — loyalty built on innovation and Connected Fitness."}
+];
+
+/* expose */
+window.__UA_DATA = DATA;
+window.__UA_MK = mk;
+
+/* ============================================================
+   SCALING — fit 1280x720 stage to viewport
+   ============================================================ */
+function scaleStage(){
+  var stage=document.getElementById("stage");
+  if(!stage) return;
+  var availW=window.innerWidth, availH=window.innerHeight;
+  var s=Math.min(availW/1280, availH/720);
+  stage.style.transform="translate(-50%,-50%) scale("+s+")";
+}
+window.addEventListener("resize",scaleStage);
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+var slides=[], idx=0;
+function showSlide(i){
+  if(i<0) i=0; if(i>slides.length-1) i=slides.length-1;
+  slides[idx].classList.remove("active");
+  idx=i;
+  slides[idx].classList.add("active");
+  var cur=document.getElementById("cur"); if(cur) cur.textContent=(idx+1);
+  var bar=$("#bar>i"); if(bar) bar.style.width=((idx)/(slides.length-1)*100)+"%";
+}
+function nextSlide(){ showSlide(idx+1); }
+function prevSlide(){ showSlide(idx-1); }
+
+function buildMenu(){
+  var grid=document.getElementById("mgrid");
+  if(!grid) return;
+  slides.forEach(function(sl,i){
+    var title=sl.getAttribute("data-title")||("Slide "+(i+1));
+    var isTool=sl.hasAttribute("data-tool");
+    var item=mk("div",{class:"mitem"+(isTool?" mtool":""), onclick:function(){
+      closeMenu(); showSlide(i);
+    }},[
+      mk("div",{class:"mi-n", text:String(i+1).padStart(2,"0")}),
+      mk("div",{class:"mi-t", text:title})
+    ]);
+    grid.appendChild(item);
+  });
+}
+function openMenu(){ var m=document.getElementById("menu"); if(m) m.classList.add("open"); var s=document.getElementById("stage"); if(s) s.classList.add("menuopen"); }
+function closeMenu(){ var m=document.getElementById("menu"); if(m) m.classList.remove("open"); var s=document.getElementById("stage"); if(s) s.classList.remove("menuopen"); }
+
+function wireNav(){
+  var p=document.getElementById("prev"), n=document.getElementById("next");
+  if(p) p.addEventListener("click",prevSlide);
+  if(n) n.addEventListener("click",nextSlide);
+  var mt=document.getElementById("menuToggle"); if(mt) mt.addEventListener("click",openMenu);
+  var mc=document.getElementById("menuClose"); if(mc) mc.addEventListener("click",closeMenu);
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="PageDown"){ nextSlide(); }
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){ prevSlide(); }
+    else if(e.key==="Escape"){ closeMenu(); }
+    else if(e.key==="Home"){ showSlide(0); }
+    else if(e.key==="End"){ showSlide(slides.length-1); }
+  });
+}
+
+/* tick-mark signature on paper slides */
+function addTicks(){
+  document.querySelectorAll(".slide.paper").forEach(function(sl){
+    if($(".tick",sl)) return;
+    var t=mk("div",{class:"tick"});
+    for(var i=0;i<=40;i++){
+      var b=mk("i"); b.style.left=(i/40*100)+"%";
+      if(i%5===0) b.className="big";
+      t.appendChild(b);
+    }
+    sl.appendChild(t);
+  });
+}
+
+/* expose nav for boot */
+window.__UA_NAV = { init:function(){
+  slides=Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var tot=document.getElementById("tot"); if(tot) tot.textContent=slides.length;
+  slides.forEach(function(s){ s.classList.remove("active"); });
+  idx=0; slides[0].classList.add("active");
+  buildMenu(); wireNav(); addTicks(); scaleStage();
+}};
+
+
+/* ============================================================
+   TOOL BUILDERS — part 1 : weighted-score matrices
+   ============================================================ */
+var DATA = window.__UA_DATA, mk = window.__UA_MK;
+function f2(n){ return (Math.round(n*100)/100).toFixed(2); }
+
+/* shared rating-pick control (1..max) */
+function ratingPick(val,max,onChange){
+  var wrap=mk("div",{class:"rating-pick"});
+  var btns=[];
+  for(var r=1;r<=max;r++){(function(r){
+    var b=mk("button",{text:String(r), onclick:function(){
+      val=r; btns.forEach(function(x,i){ x.classList.toggle("sel",(i+1)===r); });
+      onChange(r);
+    }});
+    if(r===val) b.classList.add("sel");
+    btns.push(b); wrap.appendChild(b);
+  })(r);}
+  return wrap;
+}
+
+/* ---- IFE / EFE interactive builder ---- */
+function scoreMatrixTool(mountId, groups, labels){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  mount.innerHTML="";
+  var state=groups.map(function(g){ return g.rows.map(function(r){ return {w:r[1], rt:r[2]}; }); });
+
+  var left=mk("div",{class:"tpanel tleft scrollbox"});
+  left.appendChild(mk("div",{class:"ttitle"},[labels.title, mk("small",{text:"rating 1–4"})]));
+  left.appendChild(mk("div",{class:"thint", text:labels.hint}));
+
+  groups.forEach(function(g,gi){
+    left.appendChild(mk("div",{class:"mono tiny", style:"color:"+g.color+"; letter-spacing:.12em; margin:6px 0 7px; font-weight:700;", text:g.name}));
+    g.rows.forEach(function(r,ri){
+      var row=mk("div",{style:"display:flex; align-items:center; gap:8px; margin-bottom:7px;"});
+      row.appendChild(mk("div",{style:"flex:1; font-size:12.5px; color:var(--ink); line-height:1.2;", text:r[0]}));
+      var wIn=mk("input",{type:"number", step:"0.01", min:"0", max:"1", value:f2(r[1]),
+        style:"width:54px; flex:none; text-align:center; padding:5px 4px;"});
+      wIn.addEventListener("input",function(){ var v=parseFloat(wIn.value); state[gi][ri].w=isNaN(v)?0:v; recompute(); });
+      row.appendChild(wIn);
+      (function(gi,ri){
+        row.appendChild(ratingPick(r[2],4,function(rt){ state[gi][ri].rt=rt; recompute(); }));
+      })(gi,ri);
+      left.appendChild(row);
+    });
+  });
+
+  var right=mk("div",{class:"tpanel tright", style:"justify-content:center; align-items:center; text-align:center;"});
+  var gnum=mk("div",{class:"gnum", text:"0.00"});
+  right.appendChild(mk("div",{class:"glabel", text:"Total weighted score"}));
+  right.appendChild(gnum);
+  var gbar=mk("div",{class:"gbar", style:"max-width:340px; margin:16px 0 6px;"});
+  var fillv=mk("div",{class:"fillv"}); gbar.appendChild(fillv); gbar.appendChild(mk("div",{class:"mid"}));
+  right.appendChild(gbar);
+  var marks=mk("div",{class:"gmarks", style:"max-width:340px;"});
+  marks.appendChild(mk("span",{text:"1.0"})); marks.appendChild(mk("span",{text:"2.5 (avg)"})); marks.appendChild(mk("span",{text:"4.0"}));
+  right.appendChild(marks);
+  var verdict=mk("div",{class:"verdict", style:"max-width:360px; margin-top:18px; text-align:left;"});
+  var vk=mk("div",{class:"vk"}), vd=mk("div",{class:"vd"});
+  verdict.appendChild(vk); verdict.appendChild(vd); right.appendChild(verdict);
+  var wsum=mk("div",{class:"mono tiny", style:"margin-top:12px; color:var(--ink-faint);"});
+  right.appendChild(wsum);
+
+  function recompute(){
+    var total=0, sums=[], wtot=0;
+    state.forEach(function(grp){ var s=0; grp.forEach(function(c){ s+=c.w*c.rt; wtot+=c.w; }); sums.push(s); total+=s; });
+    gnum.textContent=f2(total);
+    var pct=Math.max(0,Math.min(100,(total-1)/3*100));
+    fillv.style.width=pct+"%";
+    if(total>=2.5){ vk.textContent=labels.posVerdict; vk.style.color="var(--s)"; vd.textContent=labels.posDesc; }
+    else { vk.textContent=labels.negVerdict; vk.style.color="var(--w)"; vd.textContent=labels.negDesc; }
+    wsum.innerHTML="Weights sum: <b style='color:"+(Math.abs(wtot-1)<0.005?"#3f6018":"var(--w)")+"'>"+f2(wtot)+"</b> &nbsp;·&nbsp; "+labels.g1+" "+f2(sums[0])+" &nbsp;·&nbsp; "+labels.g2+" "+f2(sums[1]);
+  }
+  mount.appendChild(left); mount.appendChild(right);
+  recompute();
+}
+
+/* ---- static result table (for result slides) ---- */
+function renderMatrixResult(mountId, groups, headLabel){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var tbl=mk("table",{class:"dt"});
+  var thead=mk("thead"); var hr=mk("tr");
+  hr.appendChild(mk("th",{text:headLabel})); 
+  hr.appendChild(mk("th",{class:"num",text:"Weight"}));
+  hr.appendChild(mk("th",{class:"num",text:"Rating"}));
+  hr.appendChild(mk("th",{class:"num",text:"Score"}));
+  thead.appendChild(hr); tbl.appendChild(thead);
+  var tb=mk("tbody"); var grand=0;
+  groups.forEach(function(g){
+    var gr=mk("tr",{class:"grp"}); gr.appendChild(mk("td",{colspan:"4",text:g.name})); tb.appendChild(gr);
+    g.rows.forEach(function(r){
+      var sc=r[1]*r[2]; grand+=sc;
+      var tr=mk("tr");
+      tr.appendChild(mk("td",{text:r[0]}));
+      tr.appendChild(mk("td",{class:"num",text:f2(r[1])}));
+      tr.appendChild(mk("td",{class:"num",text:String(r[2])}));
+      tr.appendChild(mk("td",{class:"num",text:f2(sc)}));
+      tb.appendChild(tr);
+    });
+  });
+  var tot=mk("tr",{class:"total"});
+  tot.appendChild(mk("td",{text:"TOTAL"}));
+  tot.appendChild(mk("td",{class:"num",text:"1.00"}));
+  tot.appendChild(mk("td",{class:"num",text:"—"}));
+  tot.appendChild(mk("td",{class:"num",text:f2(grand)}));
+  tb.appendChild(tot); tbl.appendChild(tb);
+  mount.innerHTML=""; mount.appendChild(tbl);
+}
+
+/* ---- CPM interactive (3 competitors, 1..5) ---- */
+function buildCPM(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var d=DATA.cpm, max=d.scale||5;
+  var state=d.rows.map(function(r){ return {w:r[1], rt:[r[2],r[3],r[4]]}; });
+  var left=mk("div",{class:"tpanel tleft scrollbox"});
+  left.appendChild(mk("div",{class:"ttitle"},[ "Rate each rival", mk("small",{text:"1–"+max}) ]));
+  left.appendChild(mk("div",{class:"thint", text:"For every success factor, set how strong each company is. Weighted scores update on the right."}));
+  d.rows.forEach(function(r,ri){
+    left.appendChild(mk("div",{style:"font-size:12.5px; font-weight:600; color:var(--ink); margin:8px 0 4px;", text:r[0]+" ("+f2(r[1])+")"}));
+    var grid=mk("div",{style:"display:flex; gap:14px; flex-wrap:wrap;"});
+    d.cols.forEach(function(cn,ci){
+      var cell=mk("div",{style:"display:flex; flex-direction:column; gap:3px;"});
+      cell.appendChild(mk("div",{class:"mono", style:"font-size:10px; color:var(--ink-faint); letter-spacing:.06em;", text:cn}));
+      (function(ri,ci){ cell.appendChild(ratingPick(state[ri].rt[ci],max,function(v){ state[ri].rt[ci]=v; recompute(); })); })(ri,ci);
+      grid.appendChild(cell);
+    });
+    left.appendChild(grid);
+  });
+  var right=mk("div",{class:"tpanel tright", style:"justify-content:center;"});
+  right.appendChild(mk("div",{class:"glabel", style:"text-align:center;", text:"Total weighted scores"}));
+  var board=mk("div",{style:"display:flex; flex-direction:column; gap:14px; margin-top:18px;"});
+  var rowsUI=d.cols.map(function(cn,ci){
+    var r=mk("div",{style:"display:flex; align-items:center; gap:12px;"});
+    var nm=mk("div",{style:"width:120px; font-weight:700; font-size:14px; color:var(--pickle-darker);", text:cn});
+    var track=mk("div",{style:"flex:1; height:22px; border-radius:11px; background:var(--olive-tint); position:relative; overflow:hidden; border:1px solid var(--olive-line);"});
+    var fillb=mk("div",{style:"position:absolute; top:0; left:0; bottom:0; border-radius:11px; transition:width .4s ease; background:"+(ci===0?"linear-gradient(90deg,var(--gold),var(--gold-deep))":"linear-gradient(90deg,var(--pickle),var(--pickle-light))")+";"});
+    track.appendChild(fillb);
+    var val=mk("div",{class:"mono", style:"width:48px; text-align:right; font-size:16px; font-weight:700; color:var(--ink);", text:"0.00"});
+    r.appendChild(nm); r.appendChild(track); r.appendChild(val);
+    board.appendChild(r);
+    return {fill:fillb, val:val};
+  });
+  right.appendChild(board);
+  var lead=mk("div",{class:"verdict", style:"margin-top:20px;"});
+  var lk=mk("div",{class:"vk"}), ld=mk("div",{class:"vd"}); lead.appendChild(lk); lead.appendChild(ld);
+  right.appendChild(lead);
+  function recompute(){
+    var totals=[0,0,0];
+    state.forEach(function(c){ for(var i=0;i<3;i++) totals[i]+=c.w*c.rt[i]; });
+    var maxScore=max; 
+    totals.forEach(function(t,i){
+      rowsUI[i].val.textContent=f2(t);
+      rowsUI[i].fill.style.width=(t/maxScore*100)+"%";
+    });
+    var best=0; for(var i=1;i<3;i++) if(totals[i]>totals[best]) best=i;
+    lk.textContent=d.cols[best]+" leads";
+    lk.style.color = best===0 ? "var(--gold-deep)" : "var(--pickle)";
+    ld.textContent = best===0 ? "Under Armour shows the strongest competitive profile here." :
+       d.cols[best]+" posts the highest weighted total; Under Armour sits at "+f2(totals[0])+".";
+  }
+  mount.innerHTML=""; mount.appendChild(left); mount.appendChild(right); recompute();
+}
+function renderCPMResult(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var d=DATA.cpm;
+  var tbl=mk("table",{class:"dt"});
+  var thead=mk("thead"); var hr=mk("tr");
+  hr.appendChild(mk("th",{text:"Critical success factor"}));
+  hr.appendChild(mk("th",{class:"num",text:"Weight"}));
+  d.cols.forEach(function(c){ hr.appendChild(mk("th",{class:"num",text:c.split(" ")[0]})); });
+  thead.appendChild(hr); tbl.appendChild(thead);
+  var tb=mk("tbody"); var tot=[0,0,0];
+  d.rows.forEach(function(r){
+    var tr=mk("tr"); tr.appendChild(mk("td",{text:r[0]})); tr.appendChild(mk("td",{class:"num",text:f2(r[1])}));
+    for(var i=0;i<3;i++){ var sc=r[1]*r[2+i]; tot[i]+=sc; tr.appendChild(mk("td",{class:"num",text:f2(sc)})); }
+    tb.appendChild(tr);
+  });
+  var trt=mk("tr",{class:"total"}); trt.appendChild(mk("td",{text:"TOTAL"})); trt.appendChild(mk("td",{class:"num",text:"1.00"}));
+  for(var i=0;i<3;i++) trt.appendChild(mk("td",{class:"num",text:f2(tot[i])}));
+  tb.appendChild(trt); tbl.appendChild(tb);
+  mount.innerHTML=""; mount.appendChild(tbl);
+}
+
+/* ---- QSPM interactive ---- */
+function buildQSPM(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var d=DATA.qspm;
+  var state=d.groups.map(function(g){ return g.rows.map(function(r){ return {w:r[1], asA:r[2], asB:r[3]}; }); });
+  var left=mk("div",{class:"tpanel tleft scrollbox"});
+  left.appendChild(mk("div",{class:"ttitle"},[ "Score attractiveness", mk("small",{text:"AS 1–4"}) ]));
+  left.appendChild(mk("div",{class:"thint", html:"How attractive is each factor under <b>A) "+d.A+"</b> vs <b>B) "+d.B+"</b>?"}));
+  d.groups.forEach(function(g,gi){
+    left.appendChild(mk("div",{class:"mono tiny", style:"color:var(--gold-deep); letter-spacing:.12em; margin:8px 0 6px; font-weight:700;", text:g.name}));
+    g.rows.forEach(function(r,ri){
+      left.appendChild(mk("div",{style:"font-size:12px; color:var(--ink); margin-bottom:3px;", text:r[0]+" ("+f2(r[1])+")"}));
+      var line=mk("div",{style:"display:flex; gap:16px; margin-bottom:8px;"});
+      var ca=mk("div",{style:"display:flex; flex-direction:column; gap:2px;"});
+      ca.appendChild(mk("div",{class:"mono",style:"font-size:9.5px; color:var(--pickle); letter-spacing:.08em;",text:"A · INNOV"}));
+      (function(gi,ri){ ca.appendChild(ratingPick(r[2],4,function(v){ state[gi][ri].asA=v; recompute(); })); })(gi,ri);
+      var cb=mk("div",{style:"display:flex; flex-direction:column; gap:2px;"});
+      cb.appendChild(mk("div",{class:"mono",style:"font-size:9.5px; color:var(--ink-faint); letter-spacing:.08em;",text:"B · GLOBAL"}));
+      (function(gi,ri){ cb.appendChild(ratingPick(r[3],4,function(v){ state[gi][ri].asB=v; recompute(); })); })(gi,ri);
+      line.appendChild(ca); line.appendChild(cb); left.appendChild(line);
+    });
+  });
+  var right=mk("div",{class:"tpanel tright", style:"justify-content:center; align-items:center; text-align:center;"});
+  right.appendChild(mk("div",{class:"glabel", text:"Sum of Total Attractiveness Scores"}));
+  var cmp=mk("div",{style:"display:flex; gap:26px; margin-top:20px; align-items:flex-end;"});
+  function col(tag,name,accent){
+    var c=mk("div",{style:"display:flex; flex-direction:column; align-items:center; gap:6px;"});
+    var num=mk("div",{class:"gnum", style:"font-size:46px; color:"+accent+";", text:"0.00"});
+    c.appendChild(num);
+    c.appendChild(mk("div",{class:"mono", style:"font-size:10px; letter-spacing:.1em; color:var(--ink-faint);", text:tag}));
+    c.appendChild(mk("div",{style:"font-size:12px; font-weight:700; color:var(--ink); max-width:120px; line-height:1.2;", text:name}));
+    return {el:c, num:num};
+  }
+  var cA=col("STRATEGY A",d.A,"var(--pickle)"), cB=col("STRATEGY B",d.B,"var(--ink-faint)");
+  cmp.appendChild(cA.el);
+  cmp.appendChild(mk("div",{style:"font-family:var(--mono); font-size:22px; color:var(--gold); padding-bottom:30px;", text:"vs"}));
+  cmp.appendChild(cB.el);
+  right.appendChild(cmp);
+  var v=mk("div",{class:"verdict", style:"margin-top:22px; max-width:340px;"});
+  var vk=mk("div",{class:"vk"}), vd=mk("div",{class:"vd"}); v.appendChild(vk); v.appendChild(vd); right.appendChild(v);
+  function recompute(){
+    var sa=0, sb=0;
+    state.forEach(function(grp){ grp.forEach(function(c){ sa+=c.w*c.asA; sb+=c.w*c.asB; }); });
+    cA.num.textContent=f2(sa); cB.num.textContent=f2(sb);
+    if(sa>=sb){ vk.textContent="A wins · "+d.A; vk.style.color="var(--pickle)"; cA.num.style.color="var(--pickle)"; cB.num.style.color="var(--ink-faint)";
+      vd.textContent="The higher total attractiveness score makes this the preferred strategy by a margin of "+f2(sa-sb)+"."; }
+    else { vk.textContent="B wins · "+d.B; vk.style.color="var(--gold-deep)"; cB.num.style.color="var(--gold-deep)"; cA.num.style.color="var(--ink-faint)";
+      vd.textContent="Global Expansion now edges ahead by "+f2(sb-sa)+" total attractiveness points."; }
+  }
+  mount.innerHTML=""; mount.appendChild(left); mount.appendChild(right); recompute();
+}
+function computeQSPMtotals(){
+  var d=DATA.qspm, sa=0, sb=0;
+  d.groups.forEach(function(g){ g.rows.forEach(function(r){ sa+=r[1]*r[2]; sb+=r[1]*r[3]; }); });
+  var ea=document.getElementById("qspm_a"), eb=document.getElementById("qspm_b");
+  if(ea) ea.textContent=f2(sa);
+  if(eb) eb.textContent=f2(sb);
+}
+
+window.__UA_TOOLS_B = { scoreMatrixTool:scoreMatrixTool, renderMatrixResult:renderMatrixResult,
+  buildCPM:buildCPM, renderCPMResult:renderCPMResult, buildQSPM:buildQSPM, computeQSPMtotals:computeQSPMtotals };
+
+
+/* ============================================================
+   TOOL BUILDERS — part 2 : charts, mission, ratios, intro visuals
+   ============================================================ */
+var DATA=window.__UA_DATA, mk=window.__UA_MK;
+function f2(n){ return (Math.round(n*100)/100).toFixed(2); }
+
+/* ---- Revenue Explorer ---- */
+function buildRevenue(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var d=DATA.rev, view="product";
+  var panel=mk("div",{class:"tpanel", style:"width:100%;"});
+  var head=mk("div",{style:"display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;"});
+  var seg=mk("div",{class:"seg"});
+  var bP=mk("button",{class:"on", text:"By product"});
+  var bR=mk("button",{text:"By region"});
+  seg.appendChild(bP); seg.appendChild(bR);
+  head.appendChild(mk("div",{class:"ttitle", style:"margin:0;"},["Revenue mix", mk("small",{text:"$ thousands"})]));
+  head.appendChild(seg);
+  panel.appendChild(head);
+  var legend=mk("div",{class:"legend", style:"margin:2px 0 8px;"});
+  panel.appendChild(legend);
+  var chart=mk("div",{style:"flex:1; min-height:0; display:flex; align-items:flex-end; padding-top:24px;"});
+  panel.appendChild(chart);
+  var note=mk("div",{class:"mono tiny", style:"color:var(--ink-faint); margin-top:8px;"});
+  panel.appendChild(note);
+  var yc=["var(--pickle-pale)","var(--pickle-light)","var(--pickle)"];
+  function render(){
+    legend.innerHTML=""; chart.innerHTML="";
+    if(view==="product"){
+      d.years.forEach(function(y,i){ var s=mk("span"); s.appendChild(mk("i",{style:"background:"+yc[i]})); s.appendChild(document.createTextNode(y)); legend.appendChild(s); });
+      var maxV=0; d.product.forEach(function(r){ for(var i=1;i<=3;i++) maxV=Math.max(maxV,r[i]); });
+      var bc=mk("div",{class:"barchart"});
+      d.product.forEach(function(r){
+        var col=mk("div",{class:"barcol"});
+        var bars=mk("div",{class:"bars"});
+        for(var i=1;i<=3;i++){(function(i){
+          var h=Math.max(4,r[i]/maxV*300);
+          var bar=mk("div",{class:"bar", style:"height:"+h+"px; background:"+yc[i-1]+";"});
+          bar.appendChild(mk("div",{class:"v", text:(r[i]/1000).toFixed(0)+"M"}));
+          bars.appendChild(bar);
+        })(i);}
+        col.appendChild(bars);
+        col.appendChild(mk("div",{class:"xl", text:r[0]}));
+        bc.appendChild(col);
+      });
+      chart.appendChild(bc);
+      note.textContent="Apparel is the engine — about two-thirds of revenue; footwear is the fastest-growing line from 2015 to 2017.";
+    } else {
+      var total=0,maxV=0; d.region.forEach(function(r){ total+=r[1]; maxV=Math.max(maxV,r[1]); });
+      var s=mk("span"); s.appendChild(mk("i",{style:"background:var(--pickle)"})); s.appendChild(document.createTextNode("FY2017 net revenue by segment")); legend.appendChild(s);
+      var bc=mk("div",{class:"barchart"});
+      d.region.forEach(function(r){
+        var col=mk("div",{class:"barcol"});
+        var bars=mk("div",{class:"bars"});
+        var h=Math.max(4,r[1]/maxV*300);
+        var pct=(r[1]/total*100).toFixed(1);
+        var bar=mk("div",{class:"bar", style:"height:"+h+"px; width:62px; background:"+(r[0]==="North America"?"linear-gradient(180deg,var(--pickle),var(--pickle-deep))":"var(--pickle-light)")+";"});
+        bar.appendChild(mk("div",{class:"v", text:pct+"%"}));
+        bars.appendChild(bar);
+        col.appendChild(bars);
+        col.appendChild(mk("div",{class:"xl", text:r[0]}));
+        bc.appendChild(col);
+      });
+      chart.appendChild(bc);
+      note.textContent="North America delivers roughly three-quarters of revenue — UA's biggest opportunity and its biggest concentration risk.";
+    }
+  }
+  bP.addEventListener("click",function(){ view="product"; bP.classList.add("on"); bR.classList.remove("on"); render(); });
+  bR.addEventListener("click",function(){ view="region"; bR.classList.add("on"); bP.classList.remove("on"); render(); });
+  mount.innerHTML=""; mount.appendChild(panel); render();
+}
+
+/* ---- Mission Builder ---- */
+function buildMission(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var d=DATA.mission, on=d.comps.map(function(){ return false; });
+  var left=mk("div",{class:"tpanel tleft scrollbox"});
+  left.appendChild(mk("div",{class:"ttitle"},["Nine components", mk("small",{text:"click to add"})]));
+  left.appendChild(mk("div",{class:"thint", text:"Toggle each element David et al. require. Watch it light up in the statement and the score climb."}));
+  var pills=[];
+  d.comps.forEach(function(c,i){
+    var pill=mk("div",{class:"comp-pill"});
+    pill.appendChild(mk("div",{class:"cn", text:String(i+1)}));
+    pill.appendChild(mk("div",{class:"ct", text:c[0]}));
+    pill.addEventListener("click",function(){ on[i]=!on[i]; pill.classList.toggle("on",on[i]); render(); });
+    pills.push(pill); left.appendChild(pill);
+  });
+  var btnRow=mk("div",{style:"display:flex; gap:8px; margin-top:10px;"});
+  var allBtn=mk("button",{class:"btn gold", text:"Select all 9"});
+  var clrBtn=mk("button",{class:"btn ghost", text:"Clear"});
+  allBtn.addEventListener("click",function(){ on=on.map(function(){return true;}); pills.forEach(function(p){p.classList.add("on");}); render(); });
+  clrBtn.addEventListener("click",function(){ on=on.map(function(){return false;}); pills.forEach(function(p){p.classList.remove("on");}); render(); });
+  btnRow.appendChild(allBtn); btnRow.appendChild(clrBtn); left.appendChild(btnRow);
+  var right=mk("div",{class:"tpanel tright"});
+  var scoreWrap=mk("div",{style:"display:flex; align-items:baseline; gap:10px; margin-bottom:14px;"});
+  var scoreN=mk("div",{class:"gnum", style:"font-size:38px;", text:"0"});
+  scoreWrap.appendChild(scoreN);
+  scoreWrap.appendChild(mk("div",{class:"glabel", text:"/ 9 components present"}));
+  right.appendChild(scoreWrap);
+  var stmt=mk("div",{class:"mstmt"}); right.appendChild(stmt);
+  var spans=[];
+  d.tokens.forEach(function(t){
+    if(t[1]<0){ stmt.appendChild(document.createTextNode(t[0])); }
+    else { var sp=mk("span",{class:"tok", text:t[0]}); sp.__c=t[1]; spans.push(sp); stmt.appendChild(sp); }
+  });
+  function render(){
+    var n=0; on.forEach(function(v){ if(v) n++; }); scoreN.textContent=n;
+    scoreN.style.color = n===9 ? "var(--s)" : "var(--pickle-darker)";
+    spans.forEach(function(sp){ sp.classList.toggle("lit", !!on[sp.__c]); });
+  }
+  mount.innerHTML=""; mount.appendChild(left); mount.appendChild(right); render();
+}
+
+/* ---- Ratio Calculator ---- */
+function buildRatio(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var inputs=[
+    ["rev","Net revenue",4976553],["cogs","Cost of goods sold",2737830],
+    ["ni","Net income",-48260],["ca","Current assets",2338500],
+    ["cl","Current liabilities",1060375],["inv","Inventory",1158548],
+    ["ta","Total assets",4006367],["te","Total equity",2018422],
+    ["tl","Total liabilities",1987945],["ebit","Operating income (EBIT)",27843],
+    ["intr","Interest expense",38140]
+  ];
+  var val={}; inputs.forEach(function(r){ val[r[0]]=r[2]; });
+  var left=mk("div",{class:"tpanel tleft scrollbox"});
+  left.appendChild(mk("div",{class:"ttitle"},["FY2017 inputs", mk("small",{text:"$ thousands"})]));
+  left.appendChild(mk("div",{class:"thint", text:"These are Under Armour's 2017 figures. Change any number to see every ratio respond."}));
+  inputs.forEach(function(r){
+    var fld=mk("div",{class:"field"});
+    fld.appendChild(mk("label",{text:r[1]}));
+    var inp=mk("input",{type:"number", value:String(r[2])});
+    inp.addEventListener("input",function(){ var v=parseFloat(inp.value); val[r[0]]=isNaN(v)?0:v; render(); });
+    fld.appendChild(inp); left.appendChild(fld);
+  });
+  var right=mk("div",{class:"tpanel tright scrollbox"});
+  right.appendChild(mk("div",{class:"ttitle", style:"margin-bottom:10px;"},["Computed ratios", mk("small",{text:"live"})]));
+  var list=mk("div"); right.appendChild(list);
+  function badge(kind){ var b={s:["s","Strength"],w:["w","Weakness"],n:["n","Neutral"]}[kind]; return mk("span",{class:"badge "+b[0], text:b[1]}); }
+  function row(name,value,kind){
+    var r=mk("div",{style:"display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--olive-line);"});
+    r.appendChild(mk("div",{style:"font-size:13px; color:var(--ink);", text:name}));
+    var rt=mk("div",{style:"display:flex; align-items:center; gap:10px;"});
+    rt.appendChild(mk("div",{class:"mono", style:"font-size:14px; font-weight:700; color:var(--pickle-darker); min-width:64px; text-align:right;", text:value}));
+    rt.appendChild(badge(kind)); r.appendChild(rt); return r;
+  }
+  function render(){
+    var v=val, safe=function(x){ return x===0?1e-9:x; };
+    var current=v.ca/safe(v.cl), quick=(v.ca-v.inv)/safe(v.cl);
+    var gm=(v.rev-v.cogs)/safe(v.rev)*100, nm=v.ni/safe(v.rev)*100;
+    var roa=v.ni/safe(v.ta)*100, roe=v.ni/safe(v.te)*100;
+    var de=v.tl/safe(v.te), invT=v.cogs/safe(v.inv), tie=v.ebit/safe(v.intr), at=v.rev/safe(v.ta);
+    function k(x,s,n){ return x>=s?"s":(x>=n?"n":"w"); }
+    list.innerHTML="";
+    list.appendChild(row("Current ratio", current.toFixed(2)+"×", k(current,2,1)));
+    list.appendChild(row("Quick ratio", quick.toFixed(2)+"×", k(quick,1,0.6)));
+    list.appendChild(row("Gross profit margin", gm.toFixed(1)+"%", k(gm,40,20)));
+    list.appendChild(row("Net profit margin", nm.toFixed(2)+"%", k(nm,5,0)));
+    list.appendChild(row("Return on assets", roa.toFixed(2)+"%", k(roa,5,0)));
+    list.appendChild(row("Return on equity", roe.toFixed(2)+"%", k(roe,12,0)));
+    list.appendChild(row("Debt-to-equity", de.toFixed(2)+"×", de<=0.6?"s":(de<=0.95?"n":"w")));
+    list.appendChild(row("Inventory turnover", invT.toFixed(2)+"×", k(invT,2,1)));
+    list.appendChild(row("Times-interest-earned", tie.toFixed(2)+"×", k(tie,2,1)));
+    list.appendChild(row("Total-asset turnover", at.toFixed(2)+"×", k(at,1,0.5)));
+  }
+  mount.innerHTML=""; mount.appendChild(left); mount.appendChild(right); render();
+}
+
+/* ---- 22-ratio static table ---- */
+function renderRatiosTable(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var tbl=mk("table",{class:"dt"});
+  var thead=mk("thead"); var hr=mk("tr");
+  hr.appendChild(mk("th",{text:"Ratio"})); hr.appendChild(mk("th",{class:"num",text:"2017 value"}));
+  hr.appendChild(mk("th",{text:"Assessment"})); thead.appendChild(hr); tbl.appendChild(thead);
+  var tb=mk("tbody");
+  DATA.ratios.forEach(function(r){
+    if(r[1]===null){ var gr=mk("tr",{class:"grp"}); gr.appendChild(mk("td",{colspan:"3",text:r[0]})); tb.appendChild(gr); return; }
+    var tr=mk("tr");
+    tr.appendChild(mk("td",{text:r[0]}));
+    var unit = r[2]==="$" ? "" : (r[2] ? " "+r[2] : "");
+    tr.appendChild(mk("td",{class:"num", html:"<span class='mono'>"+(r[2]==="$"?"$":"")+r[1]+unit+"</span>"}));
+    var lbl={s:["s","Strength"],w:["w","Weakness"],n:["n","Neutral"]}[r[3]];
+    tr.appendChild(mk("td",{html:"<span class='badge "+lbl[0]+"'>"+lbl[1]+"</span>"}));
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb); mount.innerHTML=""; mount.appendChild(tbl);
+}
+
+/* ---- Pyramid (slide 2) ---- */
+function renderPyramid(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var levels=[
+    ["RECOMMENDATION","The single chosen course of action",96,"var(--gold-deep)","#fff"],
+    ["DECISION · QSPM","Rank the finalist strategies quantitatively",78,"var(--pickle-deep)","#EAF0DE"],
+    ["MATCHING · SWOT / SPACE / IE / GSM","Pair internal & external findings into strategies",60,"var(--pickle)","#fff"],
+    ["INPUT · IFE / EFE / CPM","Weight and score every factor",42,"var(--pickle-light)","#1E2A12"],
+    ["AUDIT · ratios, exhibits, external scan","Gather the raw internal & external evidence",24,"var(--pickle-pale)","#1E2A12"]
+  ];
+  var wrap=mk("div",{style:"display:flex; flex-direction:column; align-items:center; gap:6px;"});
+  levels.forEach(function(L){
+    var bar=mk("div",{style:"width:"+L[2]+"%; min-height:44px; background:"+L[3]+"; color:"+L[4]+
+      "; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:5px 12px; text-align:center; box-shadow:var(--shadow-sm);"});
+    bar.appendChild(mk("div",{class:"mono", style:"font-size:10.5px; letter-spacing:.07em; font-weight:700;", text:L[0]}));
+    bar.appendChild(mk("div",{style:"font-size:10.5px; opacity:.92; line-height:1.18; margin-top:2px;", text:L[1]}));
+    wrap.appendChild(bar);
+  });
+  wrap.appendChild(mk("div",{class:"mono tiny", style:"color:var(--ink-faint); margin-top:6px;", text:"▲ each layer builds on the one beneath it"}));
+  mount.innerHTML=""; mount.appendChild(wrap);
+}
+
+/* ---- Timeline (slide 4) ---- */
+function renderTimeline(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var events=[
+    ["1996","Kevin Plank founds Under Armour in Baltimore and debuts the moisture-wicking compression shirt."],
+    ["2005","UA goes public — one of the strongest apparel IPOs of its era."],
+    ["2006","Enters the footwear market, beginning a long push beyond apparel."],
+    ["2013","Acquires MapMyFitness, seeding the Connected Fitness strategy."],
+    ["2015","Acquires MyFitnessPal and Endomondo, building a 200M+ user fitness platform."],
+    ["2016","Revenue nears $4.8B as a 26-quarter streak of 20%+ growth comes to an end."],
+    ["2017","Posts its first annual net loss as a public company; the stock falls roughly 50%."],
+    ["2018","Restructuring underway, inventory swelling — the strategic decision point of this case."]
+  ];
+  var wrap=mk("div",{style:"position:relative; padding-left:22px;"});
+  wrap.appendChild(mk("div",{style:"position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:linear-gradient(180deg,var(--pickle-pale),var(--pickle));"}));
+  events.forEach(function(e){
+    var item=mk("div",{style:"position:relative; margin-bottom:13px;"});
+    item.appendChild(mk("div",{style:"position:absolute; left:-22px; top:3px; width:12px; height:12px; border-radius:50%; background:var(--pickle); border:2px solid #fff; box-shadow:0 0 0 2px var(--pickle-pale);"}));
+    item.appendChild(mk("div",{class:"mono", style:"font-size:13px; font-weight:700; color:var(--gold-deep);", text:e[0]}));
+    item.appendChild(mk("div",{style:"font-size:13px; color:var(--ink-soft); line-height:1.4; margin-top:1px;", text:e[1]}));
+    wrap.appendChild(item);
+  });
+  mount.innerHTML=""; mount.appendChild(wrap);
+}
+
+window.__UA_TOOLS_C = { buildRevenue:buildRevenue, buildMission:buildMission, buildRatio:buildRatio,
+  renderRatiosTable:renderRatiosTable, renderPyramid:renderPyramid, renderTimeline:renderTimeline };
+
+/* ============================================================
+   TOOL BUILDERS — part 3 : SVG plotters + quiz
+   ============================================================ */
+var DATA=window.__UA_DATA, mk=window.__UA_MK;
+function f2(n){ return (Math.round(n*100)/100).toFixed(2); }
+var SVGNS="http://www.w3.org/2000/svg";
+function sv(tag,attrs){ var e=document.createElementNS(SVGNS,tag);
+  if(attrs) for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
+
+/* slider row helper (returns {row, input, out}) */
+function sliderRow(label,min,max,step,val,suffix){
+  var row=mk("div",{style:"margin-bottom:14px;"});
+  var top=mk("div",{style:"display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;"});
+  top.appendChild(mk("div",{style:"font-size:12.5px; font-weight:600; color:var(--ink);", text:label}));
+  var out=mk("div",{class:"mono", style:"font-size:14px; font-weight:700; color:var(--pickle);", text:val+(suffix||"")});
+  top.appendChild(out); row.appendChild(top);
+  var inp=mk("input",{type:"range", min:String(min), max:String(max), step:String(step), value:String(val)});
+  row.appendChild(inp);
+  return {row:row, input:inp, out:out};
+}
+
+/* ---- SPACE plotter ---- */
+function buildSPACE(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var st={FS:3.6, IS:4.5, ES:-3.4, CA:-3.4};
+  var left=mk("div",{class:"tpanel tleft scrollbox"});
+  left.appendChild(mk("div",{class:"ttitle"},["Four dimensions", mk("small",{text:"avg score / axis"})]));
+  left.appendChild(mk("div",{class:"thint", text:"Set the average rating for each axis. X = CA + IS, Y = FS + ES — the vector points to UA's posture."}));
+  var rFS=sliderRow("Financial Strength (FS)",1,7,0.1,st.FS);
+  var rIS=sliderRow("Industry Strength (IS)",1,7,0.1,st.IS);
+  var rES=sliderRow("Environmental Stability (ES)",-7,-1,0.1,st.ES);
+  var rCA=sliderRow("Competitive Advantage (CA)",-7,-1,0.1,st.CA);
+  [rFS,rIS,rES,rCA].forEach(function(r){ left.appendChild(r.row); });
+
+  var right=mk("div",{class:"tpanel tright", style:"align-items:center;"});
+  var svg=sv("svg",{viewBox:"0 0 480 372", style:"width:100%; height:100%; max-height:300px;"});
+  // quadrant tints
+  var q={ };
+  q.cons=sv("rect",{x:"40",y:"20",width:"200",height:"160",fill:"rgba(53,108,138,.07)"});
+  q.aggr=sv("rect",{x:"240",y:"20",width:"200",height:"160",fill:"rgba(94,138,46,.12)"});
+  q.def=sv("rect",{x:"40",y:"180",width:"200",height:"160",fill:"rgba(176,71,58,.07)"});
+  q.comp=sv("rect",{x:"240",y:"180",width:"200",height:"160",fill:"rgba(194,129,47,.07)"});
+  [q.cons,q.aggr,q.def,q.comp].forEach(function(r){ r.setAttribute("rx","4"); svg.appendChild(r); });
+  // active highlight
+  var hl=sv("rect",{x:"240",y:"20",width:"200",height:"160",fill:"none",stroke:"var(--pickle)","stroke-width":"3",rx:"4"}); svg.appendChild(hl);
+  // axes
+  svg.appendChild(sv("line",{x1:"240",y1:"20",x2:"240",y2:"340",stroke:"var(--ink-faint)","stroke-width":"1.5"}));
+  svg.appendChild(sv("line",{x1:"40",y1:"180",x2:"440",y2:"180",stroke:"var(--ink-faint)","stroke-width":"1.5"}));
+  // quadrant labels
+  function lbl(x,y,t,c){ var e=sv("text",{x:x,y:y,fill:c,"font-size":"12","font-family":"monospace","font-weight":"700","text-anchor":"middle"}); e.textContent=t; svg.appendChild(e); }
+  lbl(140,38,"CONSERVATIVE","#27536b"); lbl(340,38,"AGGRESSIVE","#3f6018");
+  lbl(140,332,"DEFENSIVE","#8d3025"); lbl(340,332,"COMPETITIVE","#8c5a16");
+  // axis end labels
+  function al(x,y,t){ var e=sv("text",{x:x,y:y,fill:"var(--ink-faint)","font-size":"10","font-family":"monospace","text-anchor":"middle"}); e.textContent=t; svg.appendChild(e); }
+  al(240,14,"+FS"); al(240,358,"−ES"); al(28,184,"−CA"); al(452,184,"+IS");
+  // vector + dot
+  var vec=sv("line",{x1:"240",y1:"180",x2:"240",y2:"180",stroke:"var(--gold-deep)","stroke-width":"3"}); svg.appendChild(vec);
+  var dot=sv("circle",{cx:"240",cy:"180",r:"7",fill:"var(--gold)",stroke:"#fff","stroke-width":"2"}); svg.appendChild(dot);
+  right.appendChild(svg);
+  var v=mk("div",{class:"verdict", style:"width:100%; max-width:380px;"});
+  var vk=mk("div",{class:"vk"}), vd=mk("div",{class:"vd"}); v.appendChild(vk); v.appendChild(vd); right.appendChild(v);
+
+  function render(){
+    var X=st.CA+st.IS, Y=st.FS+st.ES;
+    var px=240+(X/6)*200, py=180-(Y/6)*160;
+    px=Math.max(40,Math.min(440,px)); py=Math.max(20,Math.min(340,py));
+    vec.setAttribute("x2",px); vec.setAttribute("y2",py);
+    dot.setAttribute("cx",px); dot.setAttribute("cy",py);
+    var name,desc,hx,hy;
+    if(X>=0&&Y>=0){ name="Aggressive"; hx=240; hy=20; desc="Strong position — use internal strengths to pursue market penetration, market & product development, and diversification."; }
+    else if(X<0&&Y>=0){ name="Conservative"; hx=40; hy=20; desc="Stay close to core competencies — market penetration, product development, related diversification."; }
+    else if(X>=0&&Y<0){ name="Competitive"; hx=240; hy=180; desc="Strong industry, unstable environment — integration, penetration, development; raise financial strength."; }
+    else { name="Defensive"; hx=40; hy=180; desc="Focus inward — retrenchment, divestiture, and cost discipline."; }
+    hl.setAttribute("x",hx); hl.setAttribute("y",hy);
+    vk.textContent=name+"  ·  vector ("+f2(X)+", "+f2(Y)+")";
+    vk.style.color = name==="Aggressive"?"var(--s)":"var(--pickle-darker)";
+    vd.textContent=desc;
+  }
+  rFS.input.addEventListener("input",function(){ st.FS=parseFloat(rFS.input.value); rFS.out.textContent=f2(st.FS); render(); });
+  rIS.input.addEventListener("input",function(){ st.IS=parseFloat(rIS.input.value); rIS.out.textContent=f2(st.IS); render(); });
+  rES.input.addEventListener("input",function(){ st.ES=parseFloat(rES.input.value); rES.out.textContent=f2(st.ES); render(); });
+  rCA.input.addEventListener("input",function(){ st.CA=parseFloat(rCA.input.value); rCA.out.textContent=f2(st.CA); render(); });
+  mount.innerHTML=""; mount.appendChild(left); mount.appendChild(right); render();
+}
+
+/* ---- IE plotter ---- */
+function buildIE(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var st={ife:2.87, efe:2.81};
+  var left=mk("div",{class:"tpanel tleft scrollbox"});
+  left.appendChild(mk("div",{class:"ttitle"},["Two totals", mk("small",{text:"from IFE & EFE"})]));
+  left.appendChild(mk("div",{class:"thint", text:"The IFE total sets the horizontal position, the EFE total the vertical. The dot lands in one of nine cells."}));
+  var rI=sliderRow("IFE total weighted score",1,4,0.01,st.ife);
+  var rE=sliderRow("EFE total weighted score",1,4,0.01,st.efe);
+  left.appendChild(rI.row); left.appendChild(rE.row);
+  var cellOut=mk("div",{class:"verdict", style:"margin-top:8px;"});
+  var ck=mk("div",{class:"vk"}), cd=mk("div",{class:"vd"}); cellOut.appendChild(ck); cellOut.appendChild(cd); left.appendChild(cellOut);
+
+  var right=mk("div",{class:"tpanel tright", style:"align-items:center; justify-content:center;"});
+  var svg=sv("svg",{viewBox:"0 0 360 360", style:"width:100%; height:100%; max-height:330px;"});
+  // region colors per cell index 1..9 (canonical: I,II,IV grow; III,V,VII hold; VI,VIII,IX harvest)
+  var regionOf={1:"grow",2:"grow",4:"grow",3:"hold",5:"hold",7:"hold",6:"harv",8:"harv",9:"harv"};
+  var regionFill={grow:"rgba(94,138,46,.13)",hold:"rgba(214,160,59,.13)",harv:"rgba(176,71,58,.10)"};
+  var romans=["I","II","III","IV","V","VI","VII","VIII","IX"];
+  var idx=0;
+  for(var r=0;r<3;r++){ for(var c=0;c<3;c++){
+    var n=idx+1;
+    var x=30+c*100, y=20+r*100;
+    var rect=sv("rect",{x:x,y:y,width:"100",height:"100",fill:regionFill[regionOf[n]],stroke:"var(--olive-line)","stroke-width":"1"}); svg.appendChild(rect);
+    var t=sv("text",{x:x+8,y:y+22,fill:"var(--ink-faint)","font-size":"13","font-family":"monospace","font-weight":"700"}); t.textContent=romans[idx]; svg.appendChild(t);
+    idx++;
+  }}
+  // active cell outline
+  var hl=sv("rect",{x:"130",y:"120",width:"100",height:"100",fill:"none",stroke:"var(--pickle)","stroke-width":"3"}); svg.appendChild(hl);
+  // axis labels
+  function al(x,y,t,anchor){ var e=sv("text",{x:x,y:y,fill:"var(--ink-soft)","font-size":"10","font-family":"monospace","text-anchor":anchor||"middle"}); e.textContent=t; svg.appendChild(e); }
+  al(80,15,"STRONG 4–3"); al(180,15,"AVG 3–2"); al(280,15,"WEAK 2–1");
+  al(24,70,"HIGH",'end'); al(24,170,"MED",'end'); al(24,270,"LOW",'end');
+  al(180,348,"◄ IFE total"); 
+  var ev=sv("text",{x:"12",y:"175",fill:"var(--ink-soft)","font-size":"10","font-family":"monospace","text-anchor":"middle",transform:"rotate(-90 12 175)"}); ev.textContent="EFE total ►"; svg.appendChild(ev);
+  var dot=sv("circle",{cx:"180",cy:"170",r:"8",fill:"var(--gold)",stroke:"#fff","stroke-width":"2"}); svg.appendChild(dot);
+  right.appendChild(svg);
+
+  function colOf(ife){ return ife>=3?0:(ife>=2?1:2); }
+  function rowOf(efe){ return efe>=3?0:(efe>=2?1:2); }
+  function render(){
+    var px=30+(4-st.ife)/3*300, py=20+(4-st.efe)/3*300;
+    px=Math.max(30,Math.min(330,px)); py=Math.max(20,Math.min(320,py));
+    dot.setAttribute("cx",px); dot.setAttribute("cy",py);
+    var c=colOf(st.ife), r=rowOf(st.efe), n=r*3+c+1;
+    hl.setAttribute("x",30+c*100); hl.setAttribute("y",20+r*100);
+    var reg=regionOf[n], regName={grow:"Grow & Build",hold:"Hold & Maintain",harv:"Harvest or Divest"}[reg];
+    var regDesc={grow:"Pursue intensive and integrative strategies.",hold:"Market penetration and product development.",harv:"Retrenchment or divestiture."}[reg];
+    ck.textContent="Cell "+romans[n-1]+" · "+regName;
+    ck.style.color = reg==="grow"?"var(--s)":(reg==="hold"?"var(--gold-deep)":"var(--w)");
+    cd.textContent=regDesc;
+  }
+  rI.input.addEventListener("input",function(){ st.ife=parseFloat(rI.input.value); rI.out.textContent=f2(st.ife); render(); });
+  rE.input.addEventListener("input",function(){ st.efe=parseFloat(rE.input.value); rE.out.textContent=f2(st.efe); render(); });
+  mount.innerHTML=""; mount.appendChild(left); mount.appendChild(right); render();
+}
+
+/* ---- GSM plotter ---- */
+function buildGSM(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var st={pos:4, growth:7};
+  var left=mk("div",{class:"tpanel tleft scrollbox"});
+  left.appendChild(mk("div",{class:"ttitle"},["Two axes", mk("small",{text:"position × growth"})]));
+  left.appendChild(mk("div",{class:"thint", text:"Where does UA sit on competitive position and market growth? The quadrant decides the strategy menu."}));
+  var rP=sliderRow("Competitive position  (weak ◄ ► strong)",0,10,0.5,st.pos);
+  var rG=sliderRow("Market growth  (slow ◄ ► rapid)",0,10,0.5,st.growth);
+  left.appendChild(rP.row); left.appendChild(rG.row);
+  var v=mk("div",{class:"verdict", style:"margin-top:8px;"});
+  var vk=mk("div",{class:"vk"}), vlist=mk("ul",{class:"clean", style:"margin-top:6px; font-size:12.5px;"});
+  v.appendChild(vk); v.appendChild(vlist); left.appendChild(v);
+
+  var right=mk("div",{class:"tpanel tright", style:"align-items:center; justify-content:center;"});
+  var svg=sv("svg",{viewBox:"0 0 480 372", style:"width:100%; height:100%; max-height:320px;"});
+  var fills={I:"rgba(94,138,46,.10)",II:"rgba(214,160,59,.13)",III:"rgba(176,71,58,.08)",IV:"rgba(53,108,138,.08)"};
+  svg.appendChild(sv("rect",{x:"40",y:"20",width:"200",height:"160",fill:fills.II,rx:"4"}));   // top-left II
+  svg.appendChild(sv("rect",{x:"240",y:"20",width:"200",height:"160",fill:fills.I,rx:"4"}));    // top-right I
+  svg.appendChild(sv("rect",{x:"40",y:"180",width:"200",height:"160",fill:fills.III,rx:"4"}));  // bottom-left III
+  svg.appendChild(sv("rect",{x:"240",y:"180",width:"200",height:"160",fill:fills.IV,rx:"4"}));  // bottom-right IV
+  var hl=sv("rect",{x:"40",y:"20",width:"200",height:"160",fill:"none",stroke:"var(--pickle)","stroke-width":"3",rx:"4"}); svg.appendChild(hl);
+  svg.appendChild(sv("line",{x1:"240",y1:"20",x2:"240",y2:"340",stroke:"var(--ink-faint)","stroke-width":"1.5"}));
+  svg.appendChild(sv("line",{x1:"40",y1:"180",x2:"440",y2:"180",stroke:"var(--ink-faint)","stroke-width":"1.5"}));
+  function lbl(x,y,t,c){ var e=sv("text",{x:x,y:y,fill:c,"font-size":"13","font-family":"monospace","font-weight":"700","text-anchor":"middle"}); e.textContent=t; svg.appendChild(e); }
+  lbl(140,40,"QUADRANT II","#8c5a16"); lbl(340,40,"QUADRANT I","#3f6018");
+  lbl(140,332,"QUADRANT III","#8d3025"); lbl(340,332,"QUADRANT IV","#27536b");
+  function al(x,y,t){ var e=sv("text",{x:x,y:y,fill:"var(--ink-faint)","font-size":"10","font-family":"monospace","text-anchor":"middle"}); e.textContent=t; svg.appendChild(e); }
+  al(240,14,"RAPID MARKET GROWTH"); al(240,360,"SLOW MARKET GROWTH"); 
+  var l1=sv("text",{x:"30",y:"100",fill:"var(--ink-faint)","font-size":"10","font-family":"monospace","text-anchor":"middle",transform:"rotate(-90 30 100)"}); l1.textContent="WEAK POSITION"; svg.appendChild(l1);
+  var l2=sv("text",{x:"452",y:"100",fill:"var(--ink-faint)","font-size":"10","font-family":"monospace","text-anchor":"middle",transform:"rotate(90 452 100)"}); l2.textContent="STRONG POSITION"; svg.appendChild(l2);
+  var dot=sv("circle",{cx:"200",cy:"84",r:"8",fill:"var(--gold)",stroke:"#fff","stroke-width":"2"}); svg.appendChild(dot);
+  right.appendChild(svg);
+
+  var strat={
+    I:["Market development","Market penetration","Product development","Forward / backward / horizontal integration","Related diversification"],
+    II:["Market development","Market penetration","Product development","Horizontal integration","Divestiture","Liquidation"],
+    III:["Retrenchment","Related / unrelated diversification","Divestiture","Liquidation"],
+    IV:["Related diversification","Unrelated diversification","Joint ventures"]
+  };
+  function quadOf(pos,growth){ if(growth>=5){ return pos>=5?"I":"II"; } else { return pos>=5?"IV":"III"; } }
+  function render(){
+    var px=40+(st.pos/10)*400, py=340-(st.growth/10)*320;
+    dot.setAttribute("cx",px); dot.setAttribute("cy",py);
+    var Q=quadOf(st.pos,st.growth);
+    var hx=(Q==="II"||Q==="III")?40:240, hy=(Q==="I"||Q==="II")?20:180;
+    hl.setAttribute("x",hx); hl.setAttribute("y",hy);
+    vk.textContent="Quadrant "+Q;
+    vk.style.color = Q==="II"?"var(--gold-deep)":(Q==="I"?"var(--s)":(Q==="III"?"var(--w)":"var(--o)"));
+    vlist.innerHTML=""; strat[Q].forEach(function(s){ vlist.appendChild(mk("li",{text:s})); });
+  }
+  rP.input.addEventListener("input",function(){ st.pos=parseFloat(rP.input.value); rP.out.textContent=f2(st.pos); render(); });
+  rG.input.addEventListener("input",function(){ st.growth=parseFloat(rG.input.value); rG.out.textContent=f2(st.growth); render(); });
+  mount.innerHTML=""; mount.appendChild(left); mount.appendChild(right); render();
+}
+
+/* ---- Knowledge Quiz ---- */
+function buildQuiz(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var qs=DATA.quiz, i=0, score=0, answered=false;
+  var panel=mk("div",{class:"tpanel", style:"width:100%; align-items:center; justify-content:center;"});
+  var inner=mk("div",{style:"width:100%; max-width:640px;"});
+  var bar=mk("div",{style:"display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;"});
+  var prog=mk("div",{class:"mono tiny", style:"color:var(--ink-faint); letter-spacing:.1em;"});
+  var scoreEl=mk("div",{class:"mono", style:"font-size:13px; font-weight:700; color:var(--pickle);"});
+  bar.appendChild(prog); bar.appendChild(scoreEl); inner.appendChild(bar);
+  var qEl=mk("div",{class:"quiz-q"}); inner.appendChild(qEl);
+  var optsEl=mk("div",{class:"quiz-opts"}); inner.appendChild(optsEl);
+  var fb=mk("div",{class:"quiz-fb"}); inner.appendChild(fb);
+  var navRow=mk("div",{style:"display:flex; justify-content:flex-end; margin-top:16px;"});
+  var nextBtn=mk("button",{class:"btn", style:"display:none;", text:"Next ›"});
+  navRow.appendChild(nextBtn); inner.appendChild(navRow);
+  panel.appendChild(inner);
+
+  function load(){
+    answered=false;
+    var q=qs[i];
+    prog.textContent="QUESTION "+(i+1)+" / "+qs.length;
+    scoreEl.textContent="Score "+score+" / "+qs.length;
+    qEl.textContent=q.q;
+    fb.className="quiz-fb"; fb.textContent="";
+    nextBtn.style.display="none";
+    optsEl.innerHTML="";
+    q.opts.forEach(function(opt,oi){
+      var b=mk("button",{class:"quiz-opt", text:opt});
+      b.style.cssText="text-align:left; font-family:var(--body); font-size:14px; cursor:pointer; padding:12px 16px; border:1.5px solid var(--olive-line); border-radius:11px; background:#fff; color:var(--ink); transition:all .12s ease;";
+      b.addEventListener("mouseenter",function(){ if(!answered) b.style.borderColor="var(--pickle-light)"; });
+      b.addEventListener("mouseleave",function(){ if(!answered) b.style.borderColor="var(--olive-line)"; });
+      b.addEventListener("click",function(){ choose(oi,b,q); });
+      optsEl.appendChild(b);
+    });
+  }
+  function choose(oi,b,q){
+    if(answered) return; answered=true;
+    var correct=(oi===q.a);
+    if(correct){ score++; b.style.background="rgba(94,138,46,.14)"; b.style.borderColor="var(--s)"; b.style.color="#3f6018"; }
+    else { b.style.background="rgba(176,71,58,.1)"; b.style.borderColor="var(--w)"; b.style.color="#8d3025";
+      var btns=optsEl.children; btns[q.a].style.background="rgba(94,138,46,.14)"; btns[q.a].style.borderColor="var(--s)"; btns[q.a].style.color="#3f6018"; }
+    scoreEl.textContent="Score "+score+" / "+qs.length;
+    fb.className="quiz-fb show "+(correct?"ok":"no");
+    fb.textContent=(correct?"Correct. ":"Not quite. ")+q.why;
+    nextBtn.textContent = (i<qs.length-1)?"Next ›":"See results";
+    nextBtn.style.display="inline-block";
+  }
+  function results(){
+    optsEl.innerHTML=""; fb.className="quiz-fb"; nextBtn.style.display="none";
+    prog.textContent="COMPLETE";
+    var pct=Math.round(score/qs.length*100);
+    qEl.textContent="You scored "+score+" / "+qs.length+"  ("+pct+"%)";
+    var msg=mk("div",{style:"font-size:15px; color:var(--ink-soft); line-height:1.5; margin-top:6px;",
+      text: pct>=86?"Excellent — you've mastered the Under Armour analysis.":(pct>=57?"Solid work — a quick review of the matrices will get you to the top.":"Worth another pass through the deck — the tools make each concept click.")});
+    optsEl.appendChild(msg);
+    var again=mk("button",{class:"btn gold", style:"margin-top:18px;", text:"↻ Restart quiz"});
+    again.addEventListener("click",function(){ i=0; score=0; load(); });
+    optsEl.appendChild(again);
+  }
+  nextBtn.addEventListener("click",function(){
+    if(i<qs.length-1){ i++; load(); } else { results(); }
+  });
+  mount.innerHTML=""; mount.appendChild(panel); load();
+}
+
+window.__UA_TOOLS_D = { buildSPACE:buildSPACE, buildIE:buildIE, buildGSM:buildGSM, buildQuiz:buildQuiz };
+
+/* ============================================================
+   TOOL — SWOT Explorer
+   ============================================================ */
+function buildSWOT(mountId){
+  var mount=document.getElementById(mountId); if(!mount) return;
+  var d=DATA.swot;
+  var meta={
+    SO:{t:"Strengths × Opportunities", s:"Use internal strengths to seize external opportunities."},
+    WO:{t:"Weaknesses × Opportunities", s:"Fix weaknesses by taking advantage of opportunities."},
+    ST:{t:"Strengths × Threats", s:"Use strengths to reduce the impact of external threats."},
+    WT:{t:"Weaknesses × Threats", s:"Defensive moves to minimise weaknesses and avoid threats."}
+  };
+  var order=["SO","WO","ST","WT"];
+  var left=mk("div",{class:"tpanel tleft", style:"width:50%;"});
+  left.appendChild(mk("div",{class:"ttitle"},["The matching stage", mk("small",{text:"click a quadrant"})]));
+  left.appendChild(mk("div",{class:"thint", text:"Each quadrant pairs internal and external factors into a strategy type."}));
+  var grid=mk("div",{class:"swot-q", style:"flex:1;"});
+  var cards={};
+  order.forEach(function(key){
+    var m=meta[key];
+    var card=mk("div",{class:"qbtn", style:"border-color:"+d[key].color+";"});
+    card.appendChild(mk("div",{class:"qt", style:"color:"+d[key].color+";", text:key}));
+    card.appendChild(mk("h4",{text:m.t}));
+    card.appendChild(mk("p",{text:m.s}));
+    card.addEventListener("click",function(){ select(key); });
+    cards[key]=card; grid.appendChild(card);
+  });
+  left.appendChild(grid);
+
+  var right=mk("div",{class:"tpanel tright", style:"justify-content:center;"});
+  var head=mk("div",{class:"mono", style:"font-size:12px; letter-spacing:.14em; font-weight:700;"});
+  var sub=mk("div",{style:"font-family:var(--display); font-weight:800; font-size:22px; margin:6px 0 16px;"});
+  right.appendChild(head); right.appendChild(sub);
+  var box=mk("div"); right.appendChild(box);
+
+  function select(key){
+    order.forEach(function(k){ cards[k].classList.toggle("act", k===key); cards[k].style.background = k===key ? "var(--olive-tint)" : "#fff"; });
+    head.textContent=key+" STRATEGIES"; head.style.color=d[key].color;
+    sub.textContent=meta[key].t; sub.style.color=d[key].color;
+    box.innerHTML="";
+    d[key].items.forEach(function(it,n){
+      var card=mk("div",{style:"display:flex; gap:12px; padding:14px 16px; margin-bottom:12px; border-radius:11px; background:#fff; border:1px solid var(--olive-line); border-left:4px solid "+d[key].color+";"});
+      card.appendChild(mk("div",{class:"mono", style:"font-size:18px; font-weight:800; color:"+d[key].color+";", text:String(n+1)}));
+      card.appendChild(mk("div",{style:"font-size:13.5px; line-height:1.45; color:var(--ink);", text:it}));
+      box.appendChild(card);
+    });
+  }
+  mount.innerHTML=""; mount.appendChild(left); mount.appendChild(right);
+  select("SO");
+}
+
+/* ============================================================
+   BOOT — initialise navigation + every tool, once
+   ============================================================ */
+function safe(label,fn){ try{ fn(); }catch(e){ if(window.console&&console.error) console.error("[UA tool] "+label+":",e); } }
+
+var __booted=false;
+function boot(){
+  if(__booted) return; __booted=true;
+
+  /* navigation, scaling, menu, ticks */
+  safe("nav", function(){ window.__UA_NAV.init(); });
+
+  /* intro visuals */
+  safe("pyramid", function(){ renderPyramid("pyramid"); });
+  safe("timeline", function(){ renderTimeline("timeline"); });
+
+  /* charts & builders */
+  safe("revenue", function(){ buildRevenue("tool_rev"); });
+  safe("mission", function(){ buildMission("tool_mission"); });
+  safe("ratio", function(){ buildRatio("tool_ratio"); });
+  safe("ratiosTable", function(){ renderRatiosTable("ratios_table"); });
+
+  /* IFE */
+  var ifeGroups=[
+    {name:"STRENGTHS", color:"var(--s)", rows:DATA.ife.strengths},
+    {name:"WEAKNESSES", color:"var(--w)", rows:DATA.ife.weaknesses}
+  ];
+  var ifeLabels={ title:"IFE Matrix", hint:"Adjust any weight or rating; the total and gauge update live.",
+    posVerdict:"Net internal strength", posDesc:"Above the 2.5 midpoint — UA's strengths outweigh its weaknesses.",
+    negVerdict:"Net internal weakness", negDesc:"Below 2.5 — weaknesses now outweigh strengths.",
+    g1:"Strengths", g2:"Weaknesses" };
+  safe("ife-tool", function(){ scoreMatrixTool("tool_ife", ifeGroups, ifeLabels); });
+  safe("ife-result", function(){ renderMatrixResult("ife_result", ifeGroups, "Internal factor"); });
+
+  /* CPM */
+  safe("cpm-tool", function(){ buildCPM("tool_cpm"); });
+  safe("cpm-result", function(){ renderCPMResult("cpm_result"); });
+
+  /* EFE */
+  var efeGroups=[
+    {name:"OPPORTUNITIES", color:"var(--o)", rows:DATA.efe.opportunities},
+    {name:"THREATS", color:"var(--t)", rows:DATA.efe.threats}
+  ];
+  var efeLabels={ title:"EFE Matrix", hint:"Set how well UA responds to each factor; the total and gauge update live.",
+    posVerdict:"Responds above average", posDesc:"Above 2.5 — UA capitalises on opportunities and manages threats better than average.",
+    negVerdict:"Responds below average", negDesc:"Below 2.5 — UA is not responding well to its external environment.",
+    g1:"Opportunities", g2:"Threats" };
+  safe("efe-tool", function(){ scoreMatrixTool("tool_efe", efeGroups, efeLabels); });
+  safe("efe-result", function(){ renderMatrixResult("efe_result", efeGroups, "External factor"); });
+
+  /* SWOT explorer */
+  safe("swot", function(){ buildSWOT("tool_swot"); });
+
+  /* plotters */
+  safe("space", function(){ buildSPACE("tool_space"); });
+  safe("ie", function(){ buildIE("tool_ie"); });
+  safe("gsm", function(){ buildGSM("tool_gsm"); });
+
+  /* QSPM */
+  safe("qspm-tool", function(){ buildQSPM("tool_qspm"); });
+  safe("qspm-result", function(){ computeQSPMtotals(); });
+
+  /* quiz */
+  safe("quiz", function(){ buildQuiz("tool_quiz"); });
+}
+
+if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", boot); }
+else { boot(); }
+window.addEventListener("load", boot);
+
+})();
+</script>
+</div>
+</body>
+</html>
